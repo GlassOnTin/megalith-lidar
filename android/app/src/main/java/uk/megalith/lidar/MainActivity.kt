@@ -7,9 +7,14 @@ import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Color
+import android.location.Location
+import android.location.LocationListener
+import android.location.LocationManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.Looper
+import android.provider.Settings
 import android.view.ViewGroup
 import android.view.WindowInsets
 import android.webkit.GeolocationPermissions
@@ -25,6 +30,7 @@ import android.widget.FrameLayout
 import android.widget.Toast
 import androidx.core.content.FileProvider
 import androidx.webkit.WebViewAssetLoader
+import org.json.JSONObject
 import java.io.ByteArrayInputStream
 import java.io.File
 import java.io.FileInputStream
@@ -39,8 +45,65 @@ class MainActivity : Activity() {
     private var pendingGeoOrigin: String? = null
     private var pendingGeoCallback: GeolocationPermissions.Callback? = null
     private var fileUploadCallback: ValueCallback<Array<Uri>>? = null
+    private var gpsTrackingWanted: Boolean = false
+    private var gpsListenerAttached: Boolean = false
+    private var lastDispatchedLocation: Location? = null
+
+    private val nativeLocationListener = object : LocationListener {
+        override fun onLocationChanged(location: Location) {
+            handleNativeLocationUpdate(location)
+        }
+
+        @Deprecated("Deprecated in API 29, kept for API 26-28 compatibility")
+        override fun onStatusChanged(provider: String?, status: Int, extras: Bundle?) {}
+
+        override fun onProviderEnabled(provider: String) {
+            if (gpsTrackingWanted && hasLocationPermission()) {
+                attachLocationListeners()
+            }
+        }
+
+        override fun onProviderDisabled(provider: String) {
+            if (gpsTrackingWanted && !isAnyLocationProviderEnabled()) {
+                dispatchGpsErrorToWeb(2, "Location services are turned off")
+            }
+        }
+    }
 
     inner class AndroidBridge {
+        @JavascriptInterface
+        fun hasNativeGps(): Boolean = true
+
+        @JavascriptInterface
+        fun startGpsUpdates(): String {
+            runOnUiThread {
+                startNativeGpsTracking()
+            }
+            return "starting"
+        }
+
+        @JavascriptInterface
+        fun stopGpsUpdates() {
+            runOnUiThread {
+                stopNativeGpsTracking()
+            }
+        }
+
+        @JavascriptInterface
+        fun openLocationSettings() {
+            runOnUiThread {
+                try {
+                    startActivity(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS))
+                } catch (_: Exception) {
+                    Toast.makeText(
+                        this@MainActivity,
+                        "Unable to open Location Settings",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+            }
+        }
+
         @JavascriptInterface
         fun saveOrShareFile(filename: String, mimeType: String, content: String) {
             runOnUiThread {
@@ -336,11 +399,208 @@ class MainActivity : Activity() {
         }
     }
 
-    private fun hasLocationPermission(): Boolean {
+    private fun hasFineLocationPermission(): Boolean {
         return checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) ==
-            PackageManager.PERMISSION_GRANTED ||
+            PackageManager.PERMISSION_GRANTED
+    }
+
+    private fun hasLocationPermission(): Boolean {
+        return hasFineLocationPermission() ||
             checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) ==
             PackageManager.PERMISSION_GRANTED
+    }
+
+    private fun isAnyLocationProviderEnabled(): Boolean {
+        val lm = getSystemService(LOCATION_SERVICE) as? LocationManager ?: return false
+        val gpsOk = runCatching { lm.isProviderEnabled(LocationManager.GPS_PROVIDER) }.getOrDefault(false)
+        val netOk = runCatching { lm.isProviderEnabled(LocationManager.NETWORK_PROVIDER) }.getOrDefault(false)
+        val fusedOk = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            runCatching { lm.isProviderEnabled(LocationManager.FUSED_PROVIDER) }.getOrDefault(false)
+        } else {
+            false
+        }
+        return gpsOk || netOk || fusedOk
+    }
+
+    private fun startNativeGpsTracking() {
+        gpsTrackingWanted = true
+        if (!hasLocationPermission()) {
+            requestPermissions(
+                arrayOf(
+                    Manifest.permission.ACCESS_FINE_LOCATION,
+                    Manifest.permission.ACCESS_COARSE_LOCATION
+                ),
+                REQ_LOCATION_PERMISSION
+            )
+            return
+        }
+        attachLocationListeners()
+    }
+
+    private fun stopNativeGpsTracking() {
+        gpsTrackingWanted = false
+        lastDispatchedLocation = null
+        detachLocationListeners()
+    }
+
+    @SuppressLint("MissingPermission")
+    private fun attachLocationListeners() {
+        if (!hasLocationPermission()) return
+        val lm = getSystemService(LOCATION_SERVICE) as? LocationManager
+        if (lm == null) {
+            dispatchGpsErrorToWeb(2, "Location service unavailable on this device")
+            return
+        }
+
+        detachLocationListeners()
+
+        val fineGranted = hasFineLocationPermission()
+        val candidateProviders = mutableListOf<String>()
+        if (fineGranted) {
+            candidateProviders.add(LocationManager.GPS_PROVIDER)
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            candidateProviders.add(LocationManager.FUSED_PROVIDER)
+        }
+        candidateProviders.add(LocationManager.NETWORK_PROVIDER)
+        candidateProviders.add(LocationManager.PASSIVE_PROVIDER)
+
+        val nowMs = System.currentTimeMillis()
+        var bestRecent: Location? = null
+        for (prov in candidateProviders) {
+            val loc = runCatching { lm.getLastKnownLocation(prov) }.getOrNull() ?: continue
+            if (nowMs - loc.time <= 10L * 60L * 1000L && isBetterNativeLocation(loc, bestRecent)) {
+                bestRecent = loc
+            }
+        }
+        if (bestRecent != null) {
+            handleNativeLocationUpdate(bestRecent)
+        }
+
+        var registeredAny = false
+        if (fineGranted && runCatching { lm.isProviderEnabled(LocationManager.GPS_PROVIDER) }.getOrDefault(false)) {
+            runCatching {
+                lm.requestLocationUpdates(
+                    LocationManager.GPS_PROVIDER,
+                    1000L,
+                    0.5f,
+                    nativeLocationListener,
+                    Looper.getMainLooper()
+                )
+                registeredAny = true
+            }
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+            runCatching { lm.isProviderEnabled(LocationManager.FUSED_PROVIDER) }.getOrDefault(false)
+        ) {
+            runCatching {
+                lm.requestLocationUpdates(
+                    LocationManager.FUSED_PROVIDER,
+                    1500L,
+                    0.5f,
+                    nativeLocationListener,
+                    Looper.getMainLooper()
+                )
+                registeredAny = true
+            }
+        } else if (runCatching { lm.isProviderEnabled(LocationManager.NETWORK_PROVIDER) }.getOrDefault(false)) {
+            runCatching {
+                lm.requestLocationUpdates(
+                    LocationManager.NETWORK_PROVIDER,
+                    2500L,
+                    1.0f,
+                    nativeLocationListener,
+                    Looper.getMainLooper()
+                )
+                registeredAny = true
+            }
+        }
+
+        gpsListenerAttached = registeredAny
+        if (!registeredAny) {
+            dispatchGpsErrorToWeb(2, "Location services are turned off")
+        }
+    }
+
+    private fun detachLocationListeners() {
+        val lm = getSystemService(LOCATION_SERVICE) as? LocationManager
+        if (lm != null) {
+            runCatching { lm.removeUpdates(nativeLocationListener) }
+        }
+        gpsListenerAttached = false
+    }
+
+    private fun isBetterNativeLocation(candidate: Location, currentBest: Location?): Boolean {
+        if (currentBest == null) return true
+        val timeDeltaMs = candidate.time - currentBest.time
+        if (timeDeltaMs > 15_000L) return true
+        if (timeDeltaMs < -15_000L) return false
+        val candAcc = if (candidate.hasAccuracy()) candidate.accuracy else 999f
+        val bestAcc = if (currentBest.hasAccuracy()) currentBest.accuracy else 999f
+        val accDelta = candAcc - bestAcc
+        if (accDelta <= 0f) return true
+        if (timeDeltaMs > 0L && accDelta <= 12f) return true
+        if (timeDeltaMs > 0L && candidate.provider == LocationManager.GPS_PROVIDER && candAcc <= 30f) {
+            return true
+        }
+        return false
+    }
+
+    private fun handleNativeLocationUpdate(location: Location) {
+        if (!gpsTrackingWanted) return
+        if (!isBetterNativeLocation(location, lastDispatchedLocation)) return
+        lastDispatchedLocation = location
+        val payload = JSONObject().apply {
+            put("lat", location.latitude)
+            put("lon", location.longitude)
+            if (location.hasAccuracy()) put("accuracy", location.accuracy.toDouble())
+            if (location.hasAltitude()) put("altitude", location.altitude)
+            if (location.hasBearing()) put("heading", location.bearing.toDouble())
+            if (location.hasSpeed()) put("speed", location.speed.toDouble())
+            put("provider", location.provider ?: "android_gnss")
+            put("timestamp", location.time)
+        }.toString()
+        if (::webView.isInitialized) {
+            webView.post {
+                webView.evaluateJavascript(
+                    "window.__onAndroidGpsFix&&window.__onAndroidGpsFix($payload)",
+                    null
+                )
+            }
+        }
+    }
+
+    private fun dispatchGpsErrorToWeb(code: Int, message: String) {
+        val payload = JSONObject().apply {
+            put("code", code)
+            put("message", message)
+        }.toString()
+        if (::webView.isInitialized) {
+            webView.post {
+                webView.evaluateJavascript(
+                    "window.__onAndroidGpsError&&window.__onAndroidGpsError($payload)",
+                    null
+                )
+            }
+        }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        if (gpsTrackingWanted && hasLocationPermission() && !gpsListenerAttached) {
+            attachLocationListeners()
+        }
+    }
+
+    override fun onStop() {
+        detachLocationListeners()
+        super.onStop()
+    }
+
+    override fun onDestroy() {
+        gpsTrackingWanted = false
+        detachLocationListeners()
+        super.onDestroy()
     }
 
     override fun onRequestPermissionsResult(
@@ -357,6 +617,14 @@ class MainActivity : Activity() {
             pendingGeoCallback = null
             if (origin != null && cb != null) {
                 cb.invoke(origin, granted, false)
+            }
+            if (gpsTrackingWanted) {
+                if (granted) {
+                    attachLocationListeners()
+                } else {
+                    gpsTrackingWanted = false
+                    dispatchGpsErrorToWeb(1, "Location permission denied")
+                }
             }
         }
     }

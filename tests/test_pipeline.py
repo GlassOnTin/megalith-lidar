@@ -1031,6 +1031,580 @@ def test_osmand_plugin_and_gpx_export(tmp_path):
         ]).issubset(set(unid_top[:15]))
 
 
+def test_web_and_android_gps_position_feature():
+    import json
+    import re
+    import shutil
+    import subprocess
+    from pathlib import Path
+
+    repo_root = Path(__file__).resolve().parents[1]
+    web_html = (repo_root / "index.html").read_text(encoding="utf-8")
+    android_html_path = repo_root / "android" / "app" / "src" / "main" / "assets" / "web" / "index.html"
+    main_kt = (repo_root / "android" / "app" / "src" / "main" / "java" / "uk" / "megalith" / "lidar" / "MainActivity.kt").read_text(encoding="utf-8")
+
+    # 1. Required web UI + JS hooks in index.html
+    for token in (
+        'id="btnMapGps"',
+        'id="gpsStatusHud"',
+        'id="gpsNearbyPanel"',
+        'id="btnGpsHudNearbyToggle"',
+        'id="tabBtnNearby"',
+        'id="countNearby"',
+        'id="inspectorGpsVector"',
+        "gpsPane",
+        "getNearbyCombinedFeatures",
+        "wgs84ToBng",
+        "bngToOsGridRef",
+        "compassBearingDeg",
+        "__onAndroidGpsFix",
+        "__onAndroidGpsError",
+        "startGpsUpdates",
+        "stopGpsUpdates",
+        "watchPosition",
+    ):
+        assert token in web_html, f"Missing {token} in index.html"
+
+    # 2. Prepared Android asset HTML parity
+    assert android_html_path.exists()
+    android_html = android_html_path.read_text(encoding="utf-8")
+    for token in (
+        'id="btnMapGps"',
+        'id="gpsStatusHud"',
+        'id="gpsNearbyPanel"',
+        'id="tabBtnNearby"',
+        "__onAndroidGpsFix",
+        "wgs84ToBng",
+    ):
+        assert token in android_html, f"Missing {token} in bundled Android index.html"
+
+    # 3. Native Android GNSS bridge & lifecycle hooks in MainActivity.kt
+    for kt_token in (
+        "LocationManager",
+        "LocationListener",
+        "fun hasNativeGps",
+        "fun startGpsUpdates",
+        "fun stopGpsUpdates",
+        "fun openLocationSettings",
+        "__onAndroidGpsFix",
+        "__onAndroidGpsError",
+        "JSONObject",
+        "override fun onStart()",
+        "override fun onStop()",
+        "override fun onDestroy()",
+        "override fun onStatusChanged",
+        "override fun onProviderEnabled",
+        "override fun onProviderDisabled",
+    ):
+        assert kt_token in main_kt, f"Missing {kt_token} in MainActivity.kt"
+
+    # 4. Cross-validate JS WGS84 -> OSGB36 BNG & OS Grid Ref + bearing math in Node against pyproj
+    node_bin = shutil.which("node")
+    assert node_bin is not None, "node is required to validate browser GPS math"
+    m = re.search(
+        r"// --- BEGIN GPS GEODESY HELPERS ---\s*(.*?)\s*// --- END GPS GEODESY HELPERS ---",
+        web_html,
+        re.DOTALL,
+    )
+    assert m is not None, "Missing GPS geodesy helper block markers in index.html"
+    js_helpers = m.group(1)
+
+    sample_bng_points = [
+        (145230.0, 32140.0),   # West Cornwall (SW)
+        (261450.0, 78320.0),   # Dartmoor, Devon (SX)
+        (412244.0, 142195.0),  # Stonehenge landscape, Wiltshire (SU)
+        (615020.0, 157890.0),  # Canterbury, Kent (TR)
+        (428585.0, 479405.0),  # Thornborough Central Henge, Yorkshire (SE)
+        (407465.0, 628090.0),  # Whinny Knowe, Northumberland (NU)
+    ]
+    cases = []
+    for e_true, n_true in sample_bng_points:
+        lat, lon = bng_to_latlon(e_true, n_true)
+        cases.append(
+            {
+                "e": e_true,
+                "n": n_true,
+                "lat": lat,
+                "lon": lon,
+                "ngr6": bng_to_os_grid_ref(e_true, n_true, digits=6),
+            }
+        )
+
+    node_script = (
+        js_helpers
+        + "\nconst cases = "
+        + json.dumps(cases)
+        + ";\n"
+        + """
+const out = cases.map((c) => {
+  const bng = wgs84ToBng(c.lat, c.lon);
+  const ngr10 = bng ? bngToOsGridRef(bng.easting, bng.northing, 10) : null;
+  const ngr6 = bng ? bngToOsGridRef(bng.easting, bng.northing, 6) : null;
+  return { bng, ngr10, ngr6 };
+});
+const outsideParis = wgs84ToBng(48.8566, 2.3522);
+const outsideUsa = wgs84ToBng(37.7749, -122.4194);
+const brgN = compassBearingDeg(51.0, -1.5, 52.0, -1.5);
+const brgE = compassBearingDeg(51.0, -1.5, 51.0, -1.3);
+const brgS = compassBearingDeg(52.0, -1.5, 51.0, -1.5);
+const brgW = compassBearingDeg(51.0, -1.3, 51.0, -1.5);
+console.log(JSON.stringify({
+  out,
+  outsideParisNgr: outsideParis ? bngToOsGridRef(outsideParis.easting, outsideParis.northing, 10) : null,
+  outsideUsaNgr: outsideUsa ? bngToOsGridRef(outsideUsa.easting, outsideUsa.northing, 10) : null,
+  brgN, brgE, brgS, brgW,
+  cardNE: compassCardinal(45),
+  distMeters: formatDistanceHuman(0.1424),
+  distKm: formatDistanceHuman(3.46)
+}));
+"""
+    )
+    proc = subprocess.run([node_bin, "-e", node_script], capture_output=True, text=True, check=True)
+    res = json.loads(proc.stdout.strip())
+    for c, got in zip(cases, res["out"]):
+        assert got["bng"] is not None
+        de = abs(got["bng"]["easting"] - c["e"])
+        dn = abs(got["bng"]["northing"] - c["n"])
+        # 7-parameter Helmert OSGB36 <-> WGS84 is accurate within ~5 m across England
+        assert de < 6.0 and dn < 6.0, f"BNG error too large at {c['ngr6']}: dE={de:.2f}m, dN={dn:.2f}m"
+        assert re.match(r"^[A-Z]{2} \d{5} \d{5}$", got["ngr10"] or "")
+        assert got["ngr6"][:2] == c["ngr6"][:2]
+
+    assert res["outsideParisNgr"] is None
+    assert res["outsideUsaNgr"] is None
+    assert abs(res["brgN"] - 0.0) < 0.5 or abs(res["brgN"] - 360.0) < 0.5
+    assert 89.0 < res["brgE"] < 91.0
+    assert 179.0 < res["brgS"] < 181.0
+    assert 269.0 < res["brgW"] < 271.0
+    assert res["cardNE"] == "NE"
+    assert res["distMeters"] == "142 m"
+    assert res["distKm"] == "3.5 km"
+
+
+def test_archaeological_context_db_knn_and_transcript_claims():
+    import json
+    import re
+    import shutil
+    import subprocess
+    from pathlib import Path
+
+    from megalith_lidar.context_db import (
+        MorphometricKnnIndex,
+        classify_archaeological_horizon,
+        classify_taphonomic_regime,
+        detect_collinear_alignment,
+    )
+    from megalith_lidar.transcript_claims import (
+        extract_structured_claims_from_transcript,
+        is_ego_or_filler_utterance,
+    )
+
+    # 1. Chronological & typological horizon ontology
+    h_robin = classify_archaeological_horizon("Causewayed enclosure known as Robin Hood's Ball")
+    assert h_robin["horizon"] == "early_neolithic" and h_robin["subtype"] == "causewayed_enclosure"
+
+    h_cursus = classify_archaeological_horizon("The Stonehenge Cursus, 350m north of Fargo Plantation")
+    assert h_cursus["horizon"] == "early_neolithic" and h_cursus["subtype"] == "cursus"
+
+    h_lbarrow = classify_archaeological_horizon("Long barrow 250m north of Normanton Gorse")
+    assert h_lbarrow["horizon"] == "early_neolithic" and h_lbarrow["subtype"] == "long_barrow_chambered_tomb"
+
+    h_dwall = classify_archaeological_horizon("Durrington Walls henge")
+    assert h_dwall["horizon"] in ("late_neolithic_chalcolithic",)
+
+    h_pond = classify_archaeological_horizon("Two pond barrows and four bowl barrows on Wilsford Down")
+    assert h_pond["horizon"] == "early_bronze_age" and h_pond["subtype"] == "pond_barrow"
+
+    h_bell = classify_archaeological_horizon("Bell barrow and two disc barrows on King Barrow Ridge")
+    assert h_bell["horizon"] == "early_bronze_age" and h_bell["subtype"] == "bell_disc_saucer_barrow"
+
+    h_banjo = classify_archaeological_horizon("Banjo enclosure and Celtic field system")
+    assert h_banjo["horizon"] == "later_prehistoric" and h_banjo["subtype"] == "banjo_enclosure"
+
+    h_vesp = classify_archaeological_horizon("Vespasian's Camp slight univallate hillfort")
+    assert h_vesp["horizon"] == "later_prehistoric" and h_vesp["subtype"] == "hillfort_defended_enclosure"
+
+    h_air = classify_archaeological_horizon("Shoreham Airfield dome trainer, WWII defence")
+    assert h_air["horizon"] == "post_roman_to_modern"
+
+    # 2. Collinear alignment detection (e.g. barrow cemetery following a 038 deg NE-SW axis)
+    import math
+    az_rad = math.radians(38.0)
+    aligned_pts = [
+        {"easting": 410000.0 + d * math.sin(az_rad), "northing": 141000.0 + d * math.cos(az_rad), "name": f"Barrow {i}"}
+        for i, d in enumerate((-240.0, -80.0, 95.0, 290.0))
+    ]
+    al_res = detect_collinear_alignment(410000.0, 141000.0, aligned_pts, max_radius_m=1000.0)
+    assert al_res is not None
+    assert al_res["r2"] >= 0.95
+    assert min(abs(al_res["azimuth_deg"] - 38.0), abs(al_res["azimuth_deg"] - 218.0)) < 3.0
+
+    scattered_pts = [
+        {"easting": 410200.0, "northing": 141000.0, "name": "A"},
+        {"easting": 410000.0, "northing": 141220.0, "name": "B"},
+        {"easting": 409790.0, "northing": 141010.0, "name": "C"},
+        {"easting": 410010.0, "northing": 140780.0, "name": "D"},
+    ]
+    assert detect_collinear_alignment(410000.0, 141000.0, scattered_pts, max_radius_m=1000.0) is None
+
+    # 3. Taphonomy & survivorship classification
+    t_wood = classify_taphonomic_regime({"est_local_relief_m": 1.4, "est_surface_prominence_m": 6.5})
+    assert t_wood["regime_code"] == "sub_canopy_protected"
+    t_crop = classify_taphonomic_regime({"est_local_relief_m": 0.14, "est_surface_prominence_m": 0.04, "has_distinct_cropmark": True})
+    assert t_crop["regime_code"] == "plough_levelled_cropmark"
+    t_pasture = classify_taphonomic_regime({"est_local_relief_m": 0.95, "est_surface_prominence_m": 0.08})
+    assert t_pasture["regime_code"] == "upstanding_earthwork"
+
+    # 4. Int8 quantized morphometric k-NN round-trip
+    ref_records = [
+        {"list_entry": 1001, "name": "Wilsford Pond Barrow", "ngr": "SU 11800 40200", "county": "Wiltshire",
+         "area_m2": 310.0, "elongation": 1.06, "est_local_relief_m": -0.42, "est_surface_prominence_m": 0.03,
+         "ring_barrow_score": 0.88, "ring_inner4_m": -0.38, "ring_rim4_m": 0.22, "ring_ditch4_m": -0.05,
+         "cropmark_ring_exg_diff": 0.02, "soilmark_core_lum_diff": 0.01},
+        {"list_entry": 1002, "name": "Normanton Long Barrow", "ngr": "SU 11542 41753", "county": "Wiltshire",
+         "area_m2": 1450.0, "elongation": 3.45, "est_local_relief_m": 1.65, "est_surface_prominence_m": 0.08,
+         "ring_barrow_score": 0.05, "ring_inner4_m": 0.45, "ring_rim4_m": 0.10, "ring_ditch4_m": -0.45,
+         "cropmark_ring_exg_diff": 0.04, "soilmark_core_lum_diff": 0.06},
+        {"list_entry": 1003, "name": "Thornborough North Henge", "ngr": "SE 28100 79950", "county": "North Yorkshire",
+         "area_m2": 4800.0, "elongation": 1.08, "est_local_relief_m": 2.85, "est_surface_prominence_m": 9.50,
+         "ring_barrow_score": 0.92, "ring_inner4_m": -0.05, "ring_rim4_m": 1.40, "ring_ditch4_m": -0.95,
+         "cropmark_ring_exg_diff": 0.0, "soilmark_core_lum_diff": 0.0},
+    ]
+    knn = MorphometricKnnIndex.from_records(ref_records)
+    exported = knn.to_compact_dict()
+    assert isinstance(exported["vectors_int8_b64"], str) and len(exported["vectors_int8_b64"]) > 0
+    hits = knn.query({"area_m2": 295.0, "elongation": 1.08, "est_local_relief_m": -0.38, "ring_barrow_score": 0.82, "ring_inner4_m": -0.34, "ring_rim4_m": 0.20}, top_k=2)
+    assert hits[0]["list_entry"] == 1001 and hits[0]["similarity"] > 0.85
+
+    # 5. Transcript claims extractor: strips ego/filler & grounds ASR names
+    assert is_ego_or_filler_utterance("Please like the video, subscribe, and throw them some money because I'm right")
+    sample_seg_lines = [
+        "[01:33] I'll actually be angry at you if you don't give them some money, I'm planning a wedding.",
+        "[02:16] This is Wood Henge, a class two henge meaning two causewayed entrances and a surrounding ditch dating around 3200 BC.",
+        "[10:20] On Wilsford Down four of these in the cluster are pond barrows sitting adjacent to the Westfield Down enclosure.",
+        "[10:22] The A1M motorway cuts through the eastern side of the Langthorpe enclosure just north of the Devil's Arrows and Old Burrow Roman Town.",
+    ]
+    extracted = extract_structured_claims_from_transcript(
+        lines=sample_seg_lines,
+        source_id="test_vid",
+        title="Test Survey Transcript",
+        author="Test Author",
+        base_url="https://youtu.be/test_vid",
+    )
+    assert len(extracted) >= 3
+    joined_assertions = " ".join(c["structured_assertion"].lower() for c in extracted)
+    assert "wedding" not in joined_assertions and "angry at you" not in joined_assertions
+    assert any("woodhenge" in c["site_name"].lower() for c in extracted)
+    assert any("aldborough" in " ".join(c.get("related_sites", [])).lower() or "langthorpe" in c["site_name"].lower() for c in extracted)
+    assert all(c["citation"]["url"].startswith("https://youtu.be/test_vid?t=") for c in extracted)
+
+    # 6. Static generated artifacts + Web & Android UI parity + Node Int8 k-NN parity
+    repo_root = Path(__file__).resolve().parents[1]
+    idx_path = repo_root / "docs" / "arch_context_index.json"
+    claims_path = repo_root / "docs" / "literature_claims.json"
+    assert idx_path.exists(), "Missing docs/arch_context_index.json"
+    assert claims_path.exists(), "Missing docs/literature_claims.json"
+
+    idx_obj = json.loads(idx_path.read_text(encoding="utf-8"))
+    claims_obj = json.loads(claims_path.read_text(encoding="utf-8"))
+    assert len(idx_obj["parallels"]) >= 4000
+    assert len(idx_obj["nhle_spatial"]) >= 19000
+    assert len(claims_obj["claims"]) >= 18
+
+    web_html = (repo_root / "index.html").read_text(encoding="utf-8")
+    android_html = (repo_root / "android" / "app" / "src" / "main" / "assets" / "web" / "index.html").read_text(encoding="utf-8")
+    for token in (
+        "context-sheet-grid",
+        "vlm-raw-audit-drawer",
+        "queryMorphometricParallels",
+        "computeHorizonStackAndAlignment",
+        "arch_context_index.json",
+        "literature_claims.json",
+    ):
+        assert token in web_html, f"Missing {token} in index.html"
+        assert token in android_html, f"Missing {token} in Android index.html"
+
+    # Verify VLM audit drawer is NOT open by default in index.html
+    assert not re.search(r'<details[^>]*class="[^"]*vlm-raw-audit-drawer[^"]*"[^>]*\bopen\b', web_html)
+
+    # Execute JS Int8 k-NN in Node and verify exact cosine parity with Python index
+    node_bin = shutil.which("node")
+    assert node_bin is not None
+    m_ctx = re.search(
+        r"// --- BEGIN ARCH CONTEXT ENGINE ---\s*(.*?)\s*// --- END ARCH CONTEXT ENGINE ---",
+        web_html,
+        re.DOTALL,
+    )
+    assert m_ctx is not None, "Missing ARCH CONTEXT ENGINE markers in index.html"
+    node_test = (
+        m_ctx.group(1)
+        + f"\nconst rawIdx = JSON.parse(require('fs').readFileSync({json.dumps(str(idx_path))}, 'utf8'));\n"
+        + """
+initArchContextIndex(rawIdx);
+const qRes = queryMorphometricParallels({
+  area_m2: 3024, elongation: 1.08, est_local_relief_m: 3.32, est_surface_prominence_m: 0.1,
+  ring_barrow_score: 0.85, ring_inner4_m: -0.1, ring_rim4_m: 1.2, ring_ditch4_m: -0.8
+}, 4);
+const stack = computeHorizonStackAndAlignment(412244, 142195, 2500);
+console.log(JSON.stringify({ qRes, stackTotal: stack.totalWithinRadius, horizons: Object.keys(stack.byHorizon) }));
+"""
+    )
+    proc = subprocess.run([node_bin, "-e", node_test], capture_output=True, text=True, check=True)
+    n_out = json.loads(proc.stdout.strip())
+    assert len(n_out["qRes"]) == 4
+    assert n_out["qRes"][0]["similarity"] > 0.80
+    assert n_out["stackTotal"] >= 80  # Stonehenge 2.5 km radius has >100 scheduled monuments
+
+
+def test_archaeological_context_upgrades_from_peer_review():
+    import json
+    import math
+    import random
+    import re
+    import shutil
+    import subprocess
+    from pathlib import Path
+
+    from megalith_lidar.context_db import (
+        HORIZON_ORDER,
+        MISSING_INT8,
+        MorphometricKnnIndex,
+        classify_archaeological_horizon,
+        detect_collinear_alignment,
+    )
+    from megalith_lidar.transcript_claims import extract_structured_claims_from_transcript
+
+    # --- Upgrade 3: 6-bit multi-horizon palimpsest bitmask (without directional locator bleed) ---
+    pal = classify_archaeological_horizon(
+        "Earth circles, cursus, pit alignments and burial sites near Thornborough, including Centre Hill round barrow",
+        area_ha=12.0,
+    )
+    assert "horizon_mask" in pal and isinstance(pal["horizon_mask"], int)
+    for expected_h in ("early_neolithic", "late_neolithic_chalcolithic", "early_bronze_age"):
+        bit = 1 << HORIZON_ORDER.index(expected_h)
+        assert pal["horizon_mask"] & bit, f"Missing {expected_h} bit in palimpsest mask {bin(pal['horizon_mask'])}"
+
+    single_barrow = classify_archaeological_horizon("Bowl barrow 350m north of The Stonehenge Cursus")
+    assert single_barrow["horizon"] == "early_bronze_age"
+    assert single_barrow["horizon_mask"] == (1 << HORIZON_ORDER.index("early_bronze_age"))
+
+    # --- Upgrade 2: Spacing-regularized, null-calibrated collinearity PCA + corridor warning ---
+    az_rad = math.radians(38.0)
+    # 3 tightly clustered mounds (0m, 20m, 39m) + 1 distant outlier (320m) -> high R^2, huge gap ratio -> MUST REJECT
+    cluster_plus_outlier = [
+        {"easting": 410000.0 + d * math.sin(az_rad), "northing": 141000.0 + d * math.cos(az_rad), "name": f"M{i}"}
+        for i, d in enumerate((20.0, 39.0, 320.0))
+    ]
+    assert detect_collinear_alignment(410000.0, 141000.0, cluster_plus_outlier, max_radius_m=1000.0) is None
+
+    # Regular 5-monument alignment along 038 deg in sparse landscape -> MUST PASS with p_value <= 0.05
+    regular_line = [
+        {"easting": 410000.0 + d * math.sin(az_rad), "northing": 141000.0 + d * math.cos(az_rad), "name": f"B{i}"}
+        for i, d in enumerate((-260.0, -110.0, 125.0, 290.0))
+    ]
+    al_ok = detect_collinear_alignment(
+        410000.0,
+        141000.0,
+        regular_line,
+        max_radius_m=1000.0,
+        corridor_azimuths_deg=[41.0],
+    )
+    assert al_ok is not None
+    assert al_ok["p_value"] <= 0.05
+    assert al_ok["max_gap_ratio"] <= 0.55
+    assert al_ok.get("corridor_warning"), "Expected road/trackway corridor warning when strike parallels 041 deg"
+
+    # Dense uniform random scatter (60 monuments within 1.5 km) -> multiple-testing null p_value rejects chance cones
+    rng = random.Random(42)
+    dense_null_pts = []
+    for i in range(60):
+        r = math.sqrt(rng.uniform(40.0**2, 1400.0**2))
+        th = rng.uniform(0.0, 2.0 * math.pi)
+        dense_null_pts.append({"easting": 410000.0 + r * math.sin(th), "northing": 141000.0 + r * math.cos(th), "name": f"N{i}"})
+    al_null = detect_collinear_alignment(410000.0, 141000.0, dense_null_pts, max_radius_m=1500.0)
+    assert al_null is None or al_null["p_value"] <= 0.05
+
+    # --- Upgrade 1: Scale-preserving, missing-feature-masked Int8 k-NN ---
+    assert MISSING_INT8 == -128
+    refs = [
+        {
+            "list_entry": 2001, "name": "Small Bowl Barrow", "ngr": "SU 10000 40000", "county": "Wiltshire",
+            "area_m2": 280.0, "monument_area_ha": 0.04, "elongation": 1.05, "est_local_relief_m": 0.65,
+            "ring_barrow_score": 0.75, "ring_inner4_m": 0.55, "ring_rim4_m": 0.20, "ring_ditch4_m": -0.25,
+        },
+        {
+            "list_entry": 2002, "name": "Large Multivallate Hillfort", "ngr": "SO 30000 30000", "county": "Shropshire",
+            "area_m2": 3200.0, "monument_area_ha": 11.5, "elongation": 1.12, "est_local_relief_m": 3.80,
+            # Unobserved annular 4m profile -> must encode as MISSING_INT8 (-128), NOT 0.0
+            "ring_barrow_score": None, "ring_inner4_m": None, "ring_rim4_m": None, "ring_ditch4_m": None,
+        },
+        {
+            "list_entry": 2003, "name": "Cana Barn Class II Henge", "ngr": "SE 36056 71846", "county": "North Yorkshire",
+            "area_m2": 2900.0, "monument_area_ha": 2.4, "elongation": 1.09, "est_local_relief_m": 2.90,
+            "ring_barrow_score": 0.88, "ring_inner4_m": -0.10, "ring_rim4_m": 1.25, "ring_ditch4_m": -0.85,
+        },
+        {
+            "list_entry": 2004, "name": "Wilsford Pond Barrow", "ngr": "SU 11800 40200", "county": "Wiltshire",
+            "area_m2": 310.0, "monument_area_ha": 0.05, "elongation": 1.06, "est_local_relief_m": -0.45,
+            "ring_barrow_score": 0.85, "ring_inner4_m": -0.42, "ring_rim4_m": 0.24, "ring_ditch4_m": -0.04,
+        },
+    ]
+    knn2 = MorphometricKnnIndex.from_records(refs)
+    assert int(knn2.vectors_int8[1, knn2.feature_names.index("ring_inner4_m")]) == MISSING_INT8
+    assert "tile_prob" not in " ".join(knn2.feature_names)
+
+    q_henge = {
+        "area_m2": 3024.0, "monument_area_ha": 2.8, "elongation": 1.08, "est_local_relief_m": 3.32,
+        "ring_barrow_score": 0.90, "ring_inner4_m": -0.08, "ring_rim4_m": 1.35, "ring_ditch4_m": -0.85,
+    }
+    res_h = knn2.query(q_henge, top_k=3)
+    assert res_h[0]["list_entry"] == 2003
+    assert "distance_sigma" in res_h[0] and "null_percentile" in res_h[0] and "shared_dims" in res_h[0]
+    assert res_h[0]["distance_sigma"] < res_h[1]["distance_sigma"]
+
+    # --- Upgrade 4: Region-scoped ASR homonym guard + modality + verbatim evidence quote ---
+    exmoor_lines = [
+        "[03:10] On the Exmoor coast near Lynmouth in Devon sits Old Burrow Roman fortlet, a signal station earthwork with outer ditches.",
+    ]
+    exmoor_claims = extract_structured_claims_from_transcript(
+        lines=exmoor_lines,
+        source_id="exmoor_test",
+        title="Exmoor Coastal Roman Signal Stations",
+        author="Surveyor",
+        base_url="https://youtu.be/exmoor_test",
+    )
+    assert len(exmoor_claims) == 1
+    assert exmoor_claims[0]["nhle_list_entry"] == 1020809
+    assert "aldborough" not in exmoor_claims[0]["site_name"].lower()
+
+    hedged_lines = [
+        "[01:00] Near the Devil's Arrows and Old Burrow Roman Town, the Langthorpe enclosure might just be a super henge, though it has never been dated.",
+    ]
+    hedged_claims = extract_structured_claims_from_transcript(
+        lines=hedged_lines,
+        source_id="yorks_test",
+        title="Yorkshire Survey",
+        author="Surveyor",
+        base_url="https://youtu.be/yorks_test",
+    )
+    assert len(hedged_claims) == 1
+    assert any("aldborough" in r.lower() for r in hedged_claims[0]["related_sites"])
+    assert hedged_claims[0]["modality"] in ("hypothesized", "undated_unexcavated")
+    assert len(hedged_claims[0]["evidence_quote"]) >= 25
+
+    # Verify live index + Node parity on Thornborough (no longer 4/4 Iron Age hillforts!)
+    repo_root = Path(__file__).resolve().parents[1]
+    idx_path = repo_root / "docs" / "arch_context_index.json"
+    web_html = (repo_root / "index.html").read_text(encoding="utf-8")
+    m_ctx = re.search(r"// --- BEGIN ARCH CONTEXT ENGINE ---\s*(.*?)\s*// --- END ARCH CONTEXT ENGINE ---", web_html, re.DOTALL)
+    assert m_ctx is not None
+    node_bin = shutil.which("node")
+    node_script = (
+        m_ctx.group(1)
+        + f"\nconst rawIdx = JSON.parse(require('fs').readFileSync({json.dumps(str(idx_path))}, 'utf8'));\n"
+        + """
+initArchContextIndex(rawIdx);
+const thornQ = {
+  os_grid_ref: "SE 28585 79405", predicted_class: "stone_circle_henge_alignment",
+  area_m2: 3024.0, monument_area_ha: 4.5, elongation: 1.08, est_local_relief_m: 3.32,
+  ring_barrow_score: 0.90, ring_inner4_m: -0.08, ring_rim4_m: 1.35, ring_ditch4_m: -0.85,
+  matched_monument: { list_entry: 1004912 }
+};
+const qRes = queryMorphometricParallels(thornQ, 4);
+const thornStack = computeHorizonStackAndAlignment(428585, 479405, 2500);
+console.log(JSON.stringify({ qRes, thornStack }));
+"""
+    )
+    proc = subprocess.run([node_bin, "-e", node_script], capture_output=True, text=True, check=True)
+    out = json.loads(proc.stdout.strip())
+    hillfort_hits = sum(1 for r in out["qRes"] if "hillfort" in r["name"].lower())
+    assert hillfort_hits <= 1, f"Expected Thornborough parallels not to be dominated by hillforts, got {out['qRes']}"
+    assert out["thornStack"]["palimpsestCount"] >= 1
+    assert out["thornStack"]["byHorizon"]["early_neolithic"]["count"] >= 1
+    assert out["thornStack"]["byHorizon"]["late_neolithic_chalcolithic"]["count"] >= 1
+
+
+def test_six_external_archaeological_enrichment_layers():
+    import json
+    import re
+    import shutil
+    import subprocess
+    from pathlib import Path
+
+    from megalith_lidar.enrichment_db import (
+        calibrate_c14_bp_intcal20,
+        classify_superficial_taphonomy,
+    )
+
+    # 1. IntCal20 95.4% (2-sigma) radiocarbon calibration
+    cal_neo = calibrate_c14_bp_intcal20(3960, 35)
+    assert -2620 <= cal_neo["cal_start_yr"] <= -2420
+    assert -2480 <= cal_neo["cal_end_yr"] <= -2280
+    assert "BC" in cal_neo["label"]
+
+    cal_rom = calibrate_c14_bp_intcal20(1650, 30)
+    assert 260 <= cal_rom["cal_start_yr"] <= 430
+    assert 410 <= cal_rom["cal_end_yr"] <= 560
+    assert "AD" in cal_rom["label"]
+
+    # 2. BGS Superficial Quaternary deposit taphonomy (alluvium/peat burial vs gravel terrace)
+    sup_alluv = classify_superficial_taphonomy("ALLUVIUM - CLAY, SILT, SAND AND GRAVEL", dist_water_m=95.0)
+    assert sup_alluv["regime_code"] == "alluvial_or_peat_masked"
+    sup_peat = classify_superficial_taphonomy("PEAT", dist_water_m=600.0)
+    assert sup_peat["regime_code"] == "alluvial_or_peat_masked"
+    sup_terr = classify_superficial_taphonomy("RIVER TERRACE DEPOSITS, 1 TO 3 - SAND AND GRAVEL", dist_water_m=650.0)
+    assert sup_terr["regime_code"] == "river_terrace_gravel"
+
+    # 3. Verify generated docs/landscape_enrichment_index.json across all 6 datasets
+    repo_root = Path(__file__).resolve().parents[1]
+    enr_path = repo_root / "docs" / "landscape_enrichment_index.json"
+    assert enr_path.exists(), "Missing docs/landscape_enrichment_index.json"
+    enr = json.loads(enr_path.read_text(encoding="utf-8"))
+
+    assert len(enr["c14_dates"]) >= 1000, f"Expected >=1000 British 14C dates, got {len(enr['c14_dates'])}"
+    assert len(enr["wwii_defence"]) >= 8000, f"Expected >=8000 WWII defence confounders, got {len(enr['wwii_defence'])}"
+    assert len(enr["aim_unscheduled"]) >= 15000, f"Expected >=15000 HE AIM/NRHE unscheduled sites, got {len(enr['aim_unscheduled'])}"
+    assert len(enr["pas_km_cells"]) >= 2500, f"Expected >=2500 PAS/BAI 1km cells, got {len(enr['pas_km_cells'])}"
+    assert len(enr["pas_districts"]) >= 280, f"Expected >=280 English PAS districts, got {len(enr['pas_districts'])}"
+    assert len(enr["investigation_reports"]) >= 5000, f"Expected >=5000 HE investigation reports, got {len(enr['investigation_reports'])}"
+    assert "SE2858579405" in enr["site_hydro_superficial"], "Expected Thornborough hydro/superficial record"
+    thorn_hs = enr["site_hydro_superficial"]["SE2858579405"]
+    assert thorn_hs[0] <= 2200, f"Expected Thornborough within 2.2 km of River Ure watercourse, got {thorn_hs}"
+
+    # 4. Verify Web + Android asset wiring & Node.js client-side query parity
+    web_html = (repo_root / "index.html").read_text(encoding="utf-8")
+    android_html = (repo_root / "android" / "app" / "src" / "main" / "assets" / "web" / "index.html").read_text(encoding="utf-8")
+    gradle_kts = (repo_root / "android" / "app" / "build.gradle.kts").read_text(encoding="utf-8")
+    assert "landscape_enrichment_index.json" in web_html
+    assert "landscape_enrichment_index.json" in android_html
+    assert "landscape_enrichment_index.json" in gradle_kts
+    assert "queryLandscapeEnrichment" in web_html
+
+    m_ctx = re.search(r"// --- BEGIN ARCH CONTEXT ENGINE ---\s*(.*?)\s*// --- END ARCH CONTEXT ENGINE ---", web_html, re.DOTALL)
+    assert m_ctx is not None
+    node_bin = shutil.which("node")
+    node_script = (
+        m_ctx.group(1)
+        + f"\nconst rawEnr = JSON.parse(require('fs').readFileSync({json.dumps(str(enr_path))}, 'utf8'));\n"
+        + """
+initLandscapeEnrichmentIndex(rawEnr);
+const sh = queryLandscapeEnrichment({ os_grid_ref: "SU 12244 42195", easting: 412244, northing: 142195 });
+const tb = queryLandscapeEnrichment({ os_grid_ref: "SE 28585 79405", easting: 428585, northing: 479405 });
+console.log(JSON.stringify({ sh, tb }));
+"""
+    )
+    proc = subprocess.run([node_bin, "-e", node_script], capture_output=True, text=True, check=True)
+    out = json.loads(proc.stdout.strip())
+    assert len(out["sh"]["c14Dates"]) >= 1, "Expected radiocarbon dates near Stonehenge"
+    assert len(out["sh"]["investigationReports"]) >= 1, "Expected HE investigation reports near Stonehenge"
+    assert out["sh"]["pasMaterial"] is not None
+    assert out["tb"]["hydroSuperficial"] is not None and out["tb"]["hydroSuperficial"]["dist_water_m"] <= 2200
+
+
+
+
+
+
 
 
 

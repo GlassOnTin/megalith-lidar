@@ -165,6 +165,9 @@ def prepare_android_assets() -> None:
         "uk_counties.geojson",
         "roman_and_ancient_roads.geojson",
         "community_annotations.json",
+        "arch_context_index.json",
+        "literature_claims.json",
+        "landscape_enrichment_index.json",
     ):
         src_p = docs_src / copy_json
         if src_p.exists():

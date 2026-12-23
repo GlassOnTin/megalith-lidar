@@ -102,6 +102,9 @@ val prepareWebAssets by tasks.registering(Exec::class) {
     inputs.file(File(rootRepoDir, "docs/candidates.geojson"))
     inputs.file(File(rootRepoDir, "docs/roman_candidates.geojson"))
     inputs.file(File(rootRepoDir, "docs/enclosure_candidates.geojson"))
+    inputs.file(File(rootRepoDir, "docs/arch_context_index.json"))
+    inputs.file(File(rootRepoDir, "docs/literature_claims.json"))
+    inputs.file(File(rootRepoDir, "docs/landscape_enrichment_index.json"))
     outputs.dir(file("src/main/assets/web"))
 
     commandLine("python3", File(rootRepoDir, "scripts/prepare_android_assets.py").absolutePath)

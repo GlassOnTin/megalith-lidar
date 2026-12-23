@@ -181,6 +181,26 @@
     /* Mobile quick-jump navigation bar (shown on mobile/portrait) */
     .mobile-nav-bar {
       display: none;
+      gap: 5px;
+      padding: 5px 6px 0 6px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+    }
+    .mobile-nav-bar button {
+      flex: 1;
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      padding: 5px 7px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .mobile-nav-bar button:active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
     }
 
     /* Start-here onboarding bar */
@@ -496,6 +516,205 @@
       margin-bottom: 5px;
       font-size: 11.5px;
     }
+    .gps-status-hud {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 4px;
+      padding: 5px 8px;
+      margin-bottom: 5px;
+      font-size: 11.5px;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px 8px;
+    }
+    .gps-nearby-panel {
+      background: var(--panel-alt);
+      border: 1px solid var(--accent-border);
+      border-radius: 4px;
+      padding: 5px 7px;
+      margin-bottom: 5px;
+      font-size: 11.5px;
+      font-variant-numeric: tabular-nums;
+    }
+    .gps-nearby-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px 8px;
+      padding-bottom: 4px;
+      margin-bottom: 4px;
+      border-bottom: 1px solid var(--border);
+    }
+    .gps-nearby-list {
+      max-height: 158px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .gps-nearby-row {
+      display: grid;
+      grid-template-columns: 98px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 6px;
+      border-radius: 3px;
+      background: var(--panel);
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-size: 11.5px;
+    }
+    .gps-nearby-row:hover {
+      border-color: var(--accent-border);
+    }
+    .gps-nearby-row.selected-nearby {
+      background: var(--selected-row-bg);
+      border-color: var(--selected-row-outline);
+    }
+    .gps-nearby-vec {
+      color: var(--accent);
+      font-weight: 700;
+      white-space: nowrap;
+      font-size: 11px;
+    }
+    .gps-nearby-title {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+    .gps-nearby-meta {
+      color: var(--muted);
+      font-size: 11px;
+      white-space: nowrap;
+    }
+    .nearby-tab-controls {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 4px;
+      padding: 5px 8px;
+      margin-bottom: 6px;
+      font-size: 11.5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .context-sheet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      gap: 7px;
+      margin-top: 7px;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+    .context-sheet-box {
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 7px 9px;
+      min-width: 0;
+    }
+    .context-sheet-box.full-span {
+      grid-column: 1 / -1;
+    }
+    .context-sheet-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 4px;
+      margin-bottom: 5px;
+    }
+    .kv-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 6px;
+      align-items: center;
+    }
+    .kv-pill {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 2px 6px;
+      font-size: 11.5px;
+      white-space: nowrap;
+    }
+    .horizon-row, .parallel-row, .claim-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+      padding: 3px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 11.5px;
+    }
+    .horizon-row:last-child, .parallel-row:last-child, .claim-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .vlm-raw-audit-drawer {
+      margin-top: 7px;
+      background: var(--panel-alt);
+      border-color: var(--border);
+    }
+    .gps-dot-live {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #0284c7;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.35);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    html[data-theme="dark"] .gps-dot-live {
+      background: #38bdf8;
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.38);
+    }
+    .btn-gps-active {
+      background: var(--accent) !important;
+      color: var(--accent-contrast) !important;
+      border-color: var(--accent) !important;
+    }
+    .leaflet-bar a.leaflet-control-gps-btn {
+      background: var(--panel);
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 30px;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      user-select: none;
+      display: block;
+      width: 30px;
+      height: 30px;
+    }
+    .leaflet-bar a.leaflet-control-gps-btn:hover {
+      background: var(--panel-alt);
+      color: var(--accent);
+    }
+    .leaflet-bar a.leaflet-control-gps-btn.gps-following {
+      background: var(--accent);
+      color: var(--accent-contrast);
+    }
+    .leaflet-bar a.leaflet-control-gps-btn.gps-unfollowed {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
     .map-diag-pills {
       display: flex;
       flex-wrap: wrap;
@@ -777,6 +996,14 @@
       #map {
         height: 360px;
       }
+      .gps-nearby-list {
+        max-height: 132px;
+      }
+      .gps-nearby-row {
+        grid-template-columns: 92px minmax(0, 1fr) auto;
+        padding: 5px 6px;
+        font-size: 12px;
+      }
     }
     .stat-grid {
       display: grid;
@@ -893,9 +1120,10 @@
   </header>
 
   <nav class="mobile-nav-bar" aria-label="Quick section jump">
-    <button type="button" onclick="document.getElementById('mapSectionCard').scrollIntoView({behavior:'smooth'})">🗺️ Map &amp; LiDAR</button>
-    <button type="button" onclick="document.getElementById('candidatesSectionCard').scrollIntoView({behavior:'smooth'})">📋 Candidates List</button>
-    <button type="button" onclick="document.getElementById('inspectorCard').scrollIntoView({behavior:'smooth'})">🔍 Site Details</button>
+    <button type="button" onclick="document.getElementById('mapSectionCard').scrollIntoView({behavior:'smooth'})">🗺️ Map</button>
+    <button type="button" id="btnMobileJumpNearby">◎ Nearby</button>
+    <button type="button" onclick="document.getElementById('candidatesSectionCard').scrollIntoView({behavior:'smooth'})">📋 List</button>
+    <button type="button" onclick="document.getElementById('inspectorCard').scrollIntoView({behavior:'smooth'})">🔍 Site</button>
   </nav>
 
   <dialog id="osmandQrDialog" style="background:var(--panel);color:var(--text);border:1px solid var(--border-strong);border-radius:8px;padding:18px 20px;max-width:450px;width:92vw;box-shadow:0 12px 32px rgba(0,0,0,0.35);">
@@ -972,6 +1200,11 @@
             Iron Age
             <span class="tab-count" id="countEnclosure">0</span>
           </button>
+          <button class="tab-btn" data-tab="nearby" id="tabBtnNearby" title="All nearby Prehistoric, Roman, Iron Age &amp; Known monuments sorted by distance and compass bearing from your GPS position (or map center)">
+            <span class="dot" style="background:#0284c7"></span>
+            Nearby
+            <span class="tab-count" id="countNearby">0</span>
+          </button>
           <button class="tab-btn" data-tab="known" id="tabBtnKnown" title="Unique Rediscovered NHLE Scheduled Monuments, OpenStreetMap Archaeology &amp; Megalithic.co.uk Sites">
             <span class="dot" style="background:var(--green)"></span>
             Rediscovered
@@ -988,6 +1221,7 @@
         </div>
 
         <div class="tab-explainer" id="tabExplainer"></div>
+        <div id="nearbyTabControls" class="nearby-tab-controls hidden"></div>
 
         <!-- Filter controls for tabs 1-5 -->
         <div class="controls" id="listControls" style="justify-content:space-between;gap:5px;">
@@ -1108,8 +1342,8 @@
 
       <div class="card" id="inspectorCard" style="margin-bottom:0;">
         <div class="card-header">
-          <h2><span class="step-pill">Step 3</span> Selected Site Context, Viewers &amp; Field Survey Log</h2>
-          <div class="sub muted">Academic assessment, external LiDAR / OS links &amp; ground-truthing log</div>
+          <h2><span class="step-pill">Step 3</span> Site Context Sheet, Parallels &amp; Survey Log</h2>
+          <div class="sub muted">Morphometrics, horizon stack, k-NN NHLE parallels, grounded claims &amp; field log</div>
         </div>
         <input type="file" id="inpSurveyJsonFile" accept=".json,.geojson,application/json" style="display:none;" />
         <div id="inspectorBody" class="muted">
@@ -1126,7 +1360,8 @@
             <h2><span class="step-pill">Step 2</span> Interactive Map &amp; Site Layers</h2>
             <span class="sub muted" id="mapCoverageSummary">14,492 sq</span>
           </div>
-          <div style="display:flex;gap:4px;flex-wrap:nowrap;">
+          <div style="display:flex;gap:4px;flex-wrap:wrap;">
+            <button class="btn-link" id="btnMapGps" type="button" style="cursor:pointer;padding:2px 7px;font-size:11px;white-space:nowrap;" title="Show your live GPS position on the map, display your 10-figure OS Grid Reference, and track distance &amp; compass bearing to the selected site">◎ My GPS</button>
             <button class="btn-link" id="btnZoomCandidatePatch" type="button" style="cursor:pointer;padding:2px 7px;font-size:11px;white-space:nowrap;" title="Zoom map to a 1 km × 1 km square scale (z=15) centered on the selected site">Auto Zoom (1 km)</button>
             <button class="btn-link" id="btnResetNationalView" type="button" style="cursor:pointer;padding:2px 7px;font-size:11px;white-space:nowrap;" title="Zoom out to the full England survey coverage overview (z=6)">England View</button>
           </div>
@@ -1175,6 +1410,8 @@
             </span>
           </div>
         </div>
+        <div id="gpsStatusHud" class="gps-status-hud hidden" aria-live="polite"></div>
+        <div id="gpsNearbyPanel" class="gps-nearby-panel hidden" aria-label="Nearby survey sites"></div>
         <div id="mapSiteHud" class="map-site-hud"></div>
         <div id="map"></div>
       </div>
@@ -1267,6 +1504,11 @@
     map.getPane("roadsPane").style.zIndex = 420;
     map.createPane("candidatesPane");
     map.getPane("candidatesPane").style.zIndex = 650;
+    map.createPane("gpsPane");
+    map.getPane("gpsPane").style.zIndex = 665;
+    if (map.getPane("tooltipPane")) {
+      map.getPane("tooltipPane").style.zIndex = 685;
+    }
 
     const squaresCanvasRenderer = L.canvas({ pane: "squaresPane", padding: 0.2 });
     const densityContourLayer = L.layerGroup().addTo(map);
@@ -1276,6 +1518,8 @@
     const ancientRoadsLayer = L.layerGroup().addTo(map);
     const markersLayer = L.layerGroup().addTo(map);
     const selectedHaloLayer = L.layerGroup().addTo(map);
+    const gpsLayer = L.layerGroup().addTo(map);
+    window.surveyGpsLayer = gpsLayer;
 
     function updateZoomDependentPaneOpacity() {
       const z = map.getZoom() || 6;
@@ -1711,6 +1955,8 @@
         `<details style="cursor:pointer;"><summary style="list-style:none;display:flex;justify-content:space-between;align-items:center;"><span><strong>Unrecorded Iron Age &amp; Settlement Candidates:</strong> Hillforts, banjo enclosures, hut circles &amp; dykes (Test ROC-AUC = <strong>0.8654</strong>, LR+ = <strong>54.8×</strong>).</span><span class="muted" style="font-size:11.5px;white-space:nowrap;">Method details ▾</span></summary><div style="margin-top:6px;padding-top:6px;border-top:1px solid var(--border);" class="muted">Detected by 8-channel <strong>EnclosureUNet v3</strong> (trained on 4,323 tiles combining 1 m LiDAR + 16 m scale-space aerial cropmarks; held-out Test ROC-AUC = <strong>0.8654</strong>, uniform national null ROC-AUC = <strong>0.8941</strong>, trackside/field-boundary ROC-AUC = <strong>0.9614</strong>) outside Historic England's Scheduled Monument register and OpenStreetMap archaeology.</div></details>`,
       known:
         `<strong>Rediscovered Known Monuments:</strong> Scheduled Historic England monuments (NHLE), OpenStreetMap archaeological sites, and correlated <em>Megalithic.co.uk</em> monuments independently recovered inside held-out test squares.`,
+      nearby:
+        `<strong>Nearby Field Radar (All Domains):</strong> Closest Prehistoric, Roman, Iron Age, and Rediscovered monuments ranked by live GPS distance and compass bearing (or around a searched place / map center).`,
       confounders:
         `<strong>Filtered Confounders:</strong> Topographic anomalies that resemble earthworks in 1 m LiDAR but were separated by OpenStreetMap, geomorphic rules (e.g., coastal sand dunes, river scroll-bars), or Qwen3.8 Visual Audit as modern/geological features.`,
       stats:
@@ -1728,7 +1974,12 @@
       predicted_class: "stone_circle_henge_alignment",
       est_local_relief_m: 3.32,
       area_m2: 3024.0,
+      monument_area_ha: 4.5,
       elongation: 1.08,
+      ring_barrow_score: 0.90,
+      ring_inner4_m: -0.08,
+      ring_rim4_m: 1.35,
+      ring_ditch4_m: -0.85,
       context_category: "rediscovered_nhle_scheduled",
       matched_monument: {
         list_entry: 1004912,
@@ -1969,6 +2220,1829 @@
       return 6371.0 * 2.0 * Math.atan2(Math.sqrt(a), Math.sqrt(1.0 - a));
     }
 
+    // --- BEGIN GPS GEODESY HELPERS ---
+    const _OS_GRID_LETTERS_JS = [
+      ["SV", "SW", "SX", "SY", "SZ", "TV", "TW"],
+      ["SQ", "SR", "SS", "ST", "SU", "TQ", "TR"],
+      ["SL", "SM", "SN", "SO", "SP", "TL", "TM"],
+      ["SF", "SG", "SH", "SJ", "SK", "TF", "TG"],
+      ["SA", "SB", "SC", "SD", "SE", "TA", "TB"],
+      ["NV", "NW", "NX", "NY", "NZ", "OV", "OW"],
+      ["NQ", "NR", "NS", "NT", "NU", "OQ", "OR"],
+      ["NL", "NM", "NN", "NO", "NP", "OL", "OM"],
+      ["NF", "NG", "NH", "NJ", "NK", "OF", "OG"],
+      ["NA", "NB", "NC", "ND", "NE", "OA", "OB"],
+      ["HV", "HW", "HX", "HY", "HZ", "JV", "JW"],
+      ["HQ", "HR", "HS", "HT", "HU", "JQ", "JR"],
+      ["HL", "HM", "HN", "HO", "HP", "JL", "JM"]
+    ];
+
+    function wgs84ToBng(latDeg, lonDeg) {
+      const lat = Number(latDeg);
+      const lon = Number(lonDeg);
+      if (!Number.isFinite(lat) || !Number.isFinite(lon)) return null;
+      if (lat < 49.0 || lat > 61.5 || lon < -9.5 || lon > 3.0) return null;
+
+      const deg2rad = Math.PI / 180.0;
+      const phiW = lat * deg2rad;
+      const lamW = lon * deg2rad;
+
+      // 1. WGS84 (GRS80) geodetic -> ECEF Cartesian
+      const aW = 6378137.0;
+      const bW = 6356752.314140;
+      const e2W = 1.0 - (bW * bW) / (aW * aW);
+      const sinPhiW = Math.sin(phiW);
+      const cosPhiW = Math.cos(phiW);
+      const nuW = aW / Math.sqrt(1.0 - e2W * sinPhiW * sinPhiW);
+      const x1 = nuW * cosPhiW * Math.cos(lamW);
+      const y1 = nuW * cosPhiW * Math.sin(lamW);
+      const z1 = (1.0 - e2W) * nuW * sinPhiW;
+
+      // 2. 7-parameter Helmert transform WGS84 -> OSGB36
+      const tx = -446.448;
+      const ty = 125.157;
+      const tz = -542.060;
+      const s = 20.4894e-6;
+      const rx = (-0.1502 / 3600.0) * deg2rad;
+      const ry = (-0.2470 / 3600.0) * deg2rad;
+      const rz = (-0.8421 / 3600.0) * deg2rad;
+
+      const x2 = tx + (1.0 + s) * x1 - rz * y1 + ry * z1;
+      const y2 = ty + rz * x1 + (1.0 + s) * y1 - rx * z1;
+      const z2 = tz - ry * x1 + rx * y1 + (1.0 + s) * z1;
+
+      // 3. ECEF -> Airy 1830 geodetic
+      const aA = 6377563.396;
+      const bA = 6356256.909;
+      const e2A = 1.0 - (bA * bA) / (aA * aA);
+      const p = Math.hypot(x2, y2);
+      let phi = Math.atan2(z2, p * (1.0 - e2A));
+      for (let iter = 0; iter < 6; iter++) {
+        const sP = Math.sin(phi);
+        const v = aA / Math.sqrt(1.0 - e2A * sP * sP);
+        phi = Math.atan2(z2 + e2A * v * sP, p);
+      }
+      const lam = Math.atan2(y2, x2);
+
+      // 4. Transverse Mercator projection to British National Grid (EPSG:27700)
+      const F0 = 0.9996012717;
+      const phi0 = 49.0 * deg2rad;
+      const lam0 = -2.0 * deg2rad;
+      const N0 = -100000.0;
+      const E0 = 400000.0;
+      const n = (aA - bA) / (aA + bA);
+      const n2 = n * n;
+      const n3 = n2 * n;
+
+      const cosPhi = Math.cos(phi);
+      const sinPhi = Math.sin(phi);
+      const nu = (aA * F0) / Math.sqrt(1.0 - e2A * sinPhi * sinPhi);
+      const rho = (aA * F0 * (1.0 - e2A)) / Math.pow(1.0 - e2A * sinPhi * sinPhi, 1.5);
+      const eta2 = nu / rho - 1.0;
+
+      const dPhi = phi - phi0;
+      const sPhi = phi + phi0;
+      const M = bA * F0 * (
+        (1.0 + n + 1.25 * n2 + 1.25 * n3) * dPhi -
+        (3.0 * n + 3.0 * n2 + 2.625 * n3) * Math.sin(dPhi) * Math.cos(sPhi) +
+        (1.875 * n2 + 1.875 * n3) * Math.sin(2.0 * dPhi) * Math.cos(2.0 * sPhi) -
+        (35.0 / 24.0) * n3 * Math.sin(3.0 * dPhi) * Math.cos(3.0 * sPhi)
+      );
+
+      const tanPhi = Math.tan(phi);
+      const tan2 = tanPhi * tanPhi;
+      const tan4 = tan2 * tan2;
+      const secPhi = 1.0 / cosPhi;
+      const dLam = lam - lam0;
+      const dLam2 = dLam * dLam;
+
+      const I = M + N0;
+      const II = (nu / 2.0) * sinPhi * cosPhi;
+      const III = (nu / 24.0) * sinPhi * Math.pow(cosPhi, 3) * (5.0 - tan2 + 9.0 * eta2);
+      const IIIA = (nu / 720.0) * sinPhi * Math.pow(cosPhi, 5) * (61.0 - 58.0 * tan2 + tan4);
+      const IV = nu * cosPhi;
+      const V = (nu / 6.0) * Math.pow(cosPhi, 3) * (nu / rho - tan2);
+      const VI = (nu / 120.0) * Math.pow(cosPhi, 5) * (5.0 - 18.0 * tan2 + tan4 + 14.0 * eta2 - 58.0 * tan2 * eta2);
+
+      const northing = I + II * dLam2 + III * dLam2 * dLam2 + IIIA * dLam2 * dLam2 * dLam2;
+      const easting = E0 + IV * dLam + V * dLam * dLam2 + VI * dLam * dLam2 * dLam2;
+      if (easting < 0.0 || easting >= 700000.0 || northing < 0.0 || northing >= 1300000.0) {
+        return null;
+      }
+      return { easting, northing };
+    }
+
+    function bngToOsGridRef(easting, northing, digits = 10) {
+      if (!Number.isFinite(easting) || !Number.isFinite(northing)) return null;
+      const e = Math.round(easting);
+      const n = Math.round(northing);
+      if (e < 0 || n < 0 || e >= 700000 || n >= 1300000) return null;
+      const col = Math.floor(e / 100000);
+      const row = Math.floor(n / 100000);
+      if (!_OS_GRID_LETTERS_JS[row] || !_OS_GRID_LETTERS_JS[row][col]) return null;
+      const prefix = _OS_GRID_LETTERS_JS[row][col];
+      const half = Math.max(1, Math.min(5, Math.floor(digits / 2)));
+      const scale = Math.pow(10, 5 - half);
+      const eStr = String(Math.floor((e % 100000) / scale)).padStart(half, "0");
+      const nStr = String(Math.floor((n % 100000) / scale)).padStart(half, "0");
+      return `${prefix} ${eStr} ${nStr}`;
+    }
+
+    function compassBearingDeg(lat1, lon1, lat2, lon2) {
+      const deg2rad = Math.PI / 180.0;
+      const phi1 = Number(lat1) * deg2rad;
+      const phi2 = Number(lat2) * deg2rad;
+      const dLam = (Number(lon2) - Number(lon1)) * deg2rad;
+      const y = Math.sin(dLam) * Math.cos(phi2);
+      const x = Math.cos(phi1) * Math.sin(phi2) - Math.sin(phi1) * Math.cos(phi2) * Math.cos(dLam);
+      const brg = (Math.atan2(y, x) * 180.0) / Math.PI;
+      return (brg + 360.0) % 360.0;
+    }
+
+    function compassCardinal(deg) {
+      const dirs = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"];
+      const idx = Math.round((((Number(deg) % 360) + 360) % 360) / 22.5) % 16;
+      return dirs[idx];
+    }
+
+    function formatDistanceHuman(km) {
+      const valKm = Number(km);
+      if (!Number.isFinite(valKm) || valKm < 0) return "";
+      if (valKm < 1.0) {
+        return `${Math.round(valKm * 1000.0)} m`;
+      }
+      return `${valKm.toFixed(1)} km`;
+    }
+    // --- END GPS GEODESY HELPERS ---
+
+    // --- BEGIN ARCH CONTEXT ENGINE ---
+    let archContextReady = false;
+    let archHorizons = [];
+    let archHorizonLabels = [];
+    let archSubtypes = [];
+    let archSubtypeLabels = [];
+    let archKnnDim = 12;
+    let archKnnCount = 0;
+    let archKnnMissing = -128;
+    let archKnnQuantScale = 25.0;
+    let archKnnMedians = null;
+    let archKnnScales = null;
+    let archKnnWeights = null;
+    let archKnnNullQuantiles = null;
+    let archKnnInt8 = null;
+    let archParallels = [];
+    let archNhleSpatial = [];
+    let archLiteratureClaims = [];
+
+    const _COMPASS_16_CTX = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"];
+
+    function _decodeBase64ToInt8Array(b64) {
+      if (!b64) return new Int8Array(0);
+      if (typeof atob === "function") {
+        const bin = atob(b64);
+        const u8 = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+        return new Int8Array(u8.buffer);
+      }
+      const buf = Buffer.from(b64, "base64");
+      return new Int8Array(buf.buffer, buf.byteOffset, buf.byteLength);
+    }
+
+    function initArchContextIndex(idxPayload, claimsPayload) {
+      if (claimsPayload && Array.isArray(claimsPayload.claims)) {
+        archLiteratureClaims = claimsPayload.claims;
+      }
+      if (!idxPayload || !idxPayload.knn) return;
+      archHorizons = idxPayload.horizons || [];
+      archHorizonLabels = idxPayload.horizon_labels || [];
+      archSubtypes = idxPayload.subtypes || [];
+      archSubtypeLabels = idxPayload.subtype_labels || [];
+      const knn = idxPayload.knn;
+      archKnnDim = Number(knn.dim || 12);
+      archKnnCount = Number(knn.count || 0);
+      archKnnMissing = knn.missing_sentinel != null ? Number(knn.missing_sentinel) : -128;
+      archKnnQuantScale = knn.quant_scale != null ? Number(knn.quant_scale) : 25.0;
+      archKnnMedians = Float64Array.from(knn.medians || []);
+      archKnnScales = Float64Array.from(knn.scales || []);
+      archKnnWeights = Float64Array.from(knn.weights || []);
+      archKnnNullQuantiles = Float64Array.from(knn.null_quantiles || []);
+      archKnnInt8 = _decodeBase64ToInt8Array(knn.vectors_int8_b64 || "");
+      archParallels = idxPayload.parallels || [];
+      archNhleSpatial = idxPayload.nhle_spatial || [];
+      archContextReady = true;
+    }
+
+    function _clampCtx(v, lo, hi) {
+      return Math.max(lo, Math.min(hi, v));
+    }
+
+    function _optNumCtx(v) {
+      if (v === null || v === undefined || v === "") return null;
+      const f = Number(v);
+      return Number.isFinite(f) ? f : null;
+    }
+
+    function _formGroupCtx(subtypeCode, predictedClass) {
+      const sub = String(subtypeCode || "");
+      const cls = String(predictedClass || "");
+      if (sub === "super_henge" || sub === "henge" || sub === "stone_timber_circle_alignment" || cls === "stone_circle_henge_alignment") {
+        return "ceremonial_ring_henge";
+      }
+      if (sub === "long_barrow_chambered_tomb" || sub === "cursus" || sub === "causewayed_enclosure" || cls === "megalithic_tomb_long_barrow") {
+        return "neolithic_linear_or_chambered";
+      }
+      if (sub === "pond_barrow" || sub === "bell_disc_saucer_barrow" || sub === "barrow_cemetery" || sub === "bowl_round_barrow_cairn" || cls === "round_barrow_cairn") {
+        return "barrow_funerary";
+      }
+      if (sub === "hillfort_defended_enclosure" || sub === "banjo_enclosure" || cls === "iron_age_hillfort_banjo_enclosure") {
+        return "defended_enclosure";
+      }
+      if (sub.startsWith("roman_") || cls.startsWith("roman_")) {
+        return "roman";
+      }
+      if (sub === "post_roman_medieval_modern") {
+        return "post_roman_modern";
+      }
+      return "general_earthwork";
+    }
+
+    function extractMorphometricRawVectorJs(rec) {
+      const r = rec || {};
+      const area = Math.max(_optNumCtx(r.area_m2) || 25.0, 9.0);
+      const elong = Math.max(_optNumCtx(r.elongation) || 1.0, 1.0);
+      const rel = _clampCtx(_optNumCtx(r.est_local_relief_m) || 0.0, -4.0, 6.0);
+
+      const monHa = _optNumCtx(r.monument_area_ha);
+      const encSpanOpt = _optNumCtx(r.enclosure_span_m);
+      let logEncSpan = NaN;
+      if (encSpanOpt !== null && encSpanOpt > 0.0) {
+        logEncSpan = Math.log10(Math.max(encSpanOpt, 3.0));
+      } else if (monHa !== null && monHa > 0.0) {
+        const encM2 = Math.max(monHa * 10000.0, area);
+        logEncSpan = Math.log10(Math.max(2.0 * Math.sqrt(encM2 / Math.PI), 3.0));
+      }
+
+      const ringSc = _optNumCtx(r.ring_barrow_score);
+      const inner4 = _optNumCtx(r.ring_inner4_m);
+      const rim4 = _optNumCtx(r.ring_rim4_m);
+      const ditch4 = _optNumCtx(r.ring_ditch4_m);
+      const exg = _optNumCtx(r.cropmark_ring_exg_diff);
+      const lum = _optNumCtx(r.soilmark_core_lum_diff);
+
+      const polarity = (rim4 !== null && ditch4 !== null && inner4 !== null)
+        ? ((_clampCtx(rim4, -1.0, 3.0) - _clampCtx(ditch4, -3.0, 1.0)) - 0.5 * _clampCtx(inner4, -2.5, 2.5))
+        : NaN;
+
+      return [
+        Math.log10(area),
+        logEncSpan,
+        Math.log(elong),
+        rel,
+        Math.log1p(Math.abs(rel)),
+        ringSc !== null ? _clampCtx(ringSc, 0.0, 1.0) : NaN,
+        inner4 !== null ? _clampCtx(inner4, -2.5, 2.5) : NaN,
+        rim4 !== null ? _clampCtx(rim4, -1.0, 3.0) : NaN,
+        ditch4 !== null ? _clampCtx(ditch4, -3.0, 1.0) : NaN,
+        Number.isFinite(polarity) ? _clampCtx(polarity, -3.5, 4.5) : NaN,
+        exg !== null ? _clampCtx(exg, -0.25, 0.25) : NaN,
+        lum !== null ? _clampCtx(lum, -0.25, 0.25) : NaN
+      ];
+    }
+
+    function extractMorphometricRawVecAndQuantize(cand) {
+      const raw = extractMorphometricRawVectorJs(cand);
+      const qInt8 = new Int8Array(archKnnDim);
+      let obsCount = 0;
+      for (let d = 0; d < archKnnDim; d++) {
+        if (Number.isFinite(raw[d])) {
+          const z = _clampCtx((raw[d] - archKnnMedians[d]) / archKnnScales[d], -5.0, 5.0);
+          qInt8[d] = Math.max(-125, Math.min(125, Math.round(z * archKnnQuantScale)));
+          obsCount++;
+        } else {
+          qInt8[d] = archKnnMissing;
+        }
+      }
+      return { qInt8, obsCount: Math.max(obsCount, 1) };
+    }
+
+    function _distanceToNullPercentileJs(dSigma) {
+      if (!archKnnNullQuantiles || archKnnNullQuantiles.length < 2) return 5.0;
+      let lo = 0;
+      let hi = archKnnNullQuantiles.length;
+      while (lo < hi) {
+        const mid = (lo + hi) >>> 1;
+        if (archKnnNullQuantiles[mid] <= dSigma) lo = mid + 1;
+        else hi = mid;
+      }
+      const pct = (lo / (archKnnNullQuantiles.length - 1)) * 100.0;
+      return Number(Math.max(0.1, Math.min(99.9, pct)).toFixed(2));
+    }
+
+    function queryMorphometricParallels(cand, topK = 4) {
+      if (!archContextReady || !archKnnInt8 || archKnnCount === 0) return [];
+      const { qInt8, obsCount } = extractMorphometricRawVecAndQuantize(cand);
+      const qForm = _formGroupCtx("", cand && cand.predicted_class);
+      const excludeId = (cand && cand.matched_monument && cand.matched_monument.list_entry)
+        ? Number(cand.matched_monument.list_entry)
+        : -1;
+
+      const best = [];
+      let sumD2 = 0.0;
+      let validPool = 0;
+      for (let i = 0; i < archKnnCount; i++) {
+        const tuple = archParallels[i];
+        if (!tuple || tuple[0] === excludeId) continue;
+        const base = i * archKnnDim;
+        let wSum = 0.0;
+        let wd2 = 0.0;
+        let shared = 0;
+        for (let d = 0; d < archKnnDim; d++) {
+          const qv = qInt8[d];
+          const rv = archKnnInt8[base + d];
+          if (qv === archKnnMissing || rv === archKnnMissing) continue;
+          const dz = (rv - qv) / archKnnQuantScale;
+          const w = archKnnWeights[d];
+          wSum += w;
+          wd2 += w * dz * dz;
+          shared++;
+        }
+        if (shared < 3 || wSum <= 1e-8) continue;
+        let dEff = Math.sqrt(wd2 / wSum) + 0.28 * (Math.max(obsCount - shared, 0) / obsCount);
+        if (qForm !== "general_earthwork") {
+          const refSub = archSubtypes[tuple[5]] || "";
+          const refForm = _formGroupCtx(refSub, "");
+          if (refForm !== "general_earthwork" && refForm !== qForm) {
+            dEff += 0.95;
+          }
+        }
+        sumD2 += dEff * dEff;
+        validPool++;
+
+        if (best.length < topK) {
+          best.push({ idx: i, dEff, shared });
+        } else {
+          let worstPos = 0;
+          for (let j = 1; j < topK; j++) {
+            if (best[j].dEff > best[worstPos].dEff) worstPos = j;
+          }
+          if (dEff < best[worstPos].dEff) {
+            best[worstPos] = { idx: i, dEff, shared };
+          }
+        }
+      }
+
+      const rmsNullQ = Math.max(validPool > 0 ? Math.sqrt(sumD2 / validPool) : 2.0, 0.75);
+      const denomPool = Math.max(validPool, 1);
+      best.sort((a, b) => a.dEff - b.dEff);
+      return best.map(({ idx, dEff, shared }, rankIdx) => {
+        const t = archParallels[idx];
+        const nullPct = Number(Math.max(0.05, Math.min(99.9, ((rankIdx + 1) / denomPool) * 100.0)).toFixed(2));
+        const simScore = Math.max(0.0, Math.min(1.0, 1.0 - ((dEff * dEff) / (rmsNullQ * rmsNullQ))));
+        return {
+          list_entry: t[0],
+          name: t[1],
+          ngr: t[2],
+          county: t[3],
+          horizon: archHorizons[t[4]] || "",
+          horizon_label: archHorizonLabels[t[4]] || "",
+          subtype_label: archSubtypeLabels[t[5]] || "Scheduled monument",
+          area_m2: t[6],
+          elongation: t[7],
+          relief_m: t[8],
+          lat: t[9],
+          lon: t[10],
+          distance_sigma: Number(dEff.toFixed(3)),
+          null_percentile: nullPct,
+          shared_dims: shared,
+          similarity: Number(simScore.toFixed(4))
+        };
+      });
+    }
+
+    function _lowerBoundSpatialEasting(minE) {
+      let lo = 0;
+      let hi = archNhleSpatial.length;
+      while (lo < hi) {
+        const mid = (lo + hi) >>> 1;
+        if (archNhleSpatial[mid][1] < minE) lo = mid + 1;
+        else hi = mid;
+      }
+      return lo;
+    }
+
+    function _mulberry32Js(seed) {
+      let state = seed >>> 0;
+      return function () {
+        state = (state + 0x6D2B79F5) >>> 0;
+        let t = state;
+        t = Math.imul(t ^ (t >>> 15), t | 1) >>> 0;
+        t = (t ^ (t + (Math.imul(t ^ (t >>> 7), t | 61) >>> 0))) >>> 0;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296.0;
+      };
+    }
+
+    function _scanAlignmentCoreJs(ptsDxDyAz, minPoints, coneTolDeg, minR2, maxGapLimit = 0.55) {
+      if (ptsDxDyAz.length + 1 < minPoints) return null;
+      let best = null;
+      for (let s = 0; s < ptsDxDyAz.length; s++) {
+        const refAz = ptsDxDyAz[s][2];
+        const corr = [];
+        for (let i = 0; i < ptsDxDyAz.length; i++) {
+          const diff = Math.abs(ptsDxDyAz[i][2] - refAz);
+          if (Math.min(diff, 180.0 - diff) <= coneTolDeg) corr.push(ptsDxDyAz[i]);
+        }
+        const k = corr.length + 1;
+        if (k < minPoints) continue;
+
+        let sumX = 0.0, sumY = 0.0;
+        for (let i = 0; i < corr.length; i++) { sumX += corr[i][0]; sumY += corr[i][1]; }
+        const mx = sumX / k, my = sumY / k;
+
+        let sxx = mx * mx, syy = my * my, sxy = mx * my;
+        for (let i = 0; i < corr.length; i++) {
+          const dx = corr[i][0] - mx;
+          const dy = corr[i][1] - my;
+          sxx += dx * dx;
+          syy += dy * dy;
+          sxy += dx * dy;
+        }
+        sxx /= k; syy /= k; sxy /= k;
+        const tr = sxx + syy;
+        if (tr <= 1e-6) continue;
+        const disc = Math.sqrt(Math.max(0.0, (sxx - syy) * (sxx - syy) + 4.0 * sxy * sxy));
+        const lMax = 0.5 * (tr + disc);
+        const lMin = Math.max(0.0, 0.5 * (tr - disc));
+        if (lMax <= 1e-6) continue;
+        const r2 = lMax / (lMax + lMin);
+        if (r2 < minR2) continue;
+
+        let vx, vy;
+        if (Math.abs(sxy) > 1e-9) {
+          vx = lMax - syy;
+          vy = sxy;
+          const vn = Math.hypot(vx, vy);
+          vx /= vn; vy /= vn;
+        } else if (sxx >= syy) {
+          vx = 1.0; vy = 0.0;
+        } else {
+          vx = 0.0; vy = 1.0;
+        }
+
+        const proj = [(-mx) * vx + (-my) * vy];
+        for (let i = 0; i < corr.length; i++) {
+          proj.push((corr[i][0] - mx) * vx + (corr[i][1] - my) * vy);
+        }
+        proj.sort((a, b) => a - b);
+        const spanM = proj[k - 1] - proj[0];
+        if (spanM < 140.0) continue;
+
+        let maxGap = 0.0;
+        for (let i = 0; i < k - 1; i++) {
+          const g = proj[i + 1] - proj[i];
+          if (g > maxGap) maxGap = g;
+        }
+        const maxGapRatio = maxGap / spanM;
+        if (maxGapRatio > maxGapLimit) continue;
+
+        const stat = k * r2 * r2 * (1.0 - 0.5 * maxGapRatio);
+        if (!best || stat > best.stat) {
+          best = { stat, count: k, r2, vx, vy, spanM, maxGapRatio };
+        }
+      }
+      return best;
+    }
+
+    function _detectCollinearAlignmentJs(candE, candN, pts, maxRadiusM = 1500.0, corridorAzimuthsDeg = null, minPoints = 4, coneTolDeg = 9.0, minR2 = 0.88) {
+      const dedup = [];
+      for (let i = 0; i < pts.length; i++) {
+        const p = pts[i];
+        if (p.dist_m < 18.0 || p.dist_m > maxRadiusM) continue;
+        if (p.horizon_idx === 5 && p.horizon_mask === (1 << 5)) continue; // exclude purely post-Roman/modern
+        const dx = p.easting - candE;
+        const dy = p.northing - candN;
+        let dup = false;
+        for (let j = 0; j < dedup.length; j++) {
+          if (Math.hypot(dx - dedup[j][0], dy - dedup[j][1]) < 18.0) {
+            dup = true;
+            break;
+          }
+        }
+        if (!dup) {
+          const azMod180 = ((Math.atan2(dx, dy) * 180.0 / Math.PI) + 360.0) % 180.0;
+          dedup.push([dx, dy, azMod180, p.dist_m]);
+        }
+      }
+      if (dedup.length + 1 < minPoints) return null;
+
+      const best = _scanAlignmentCoreJs(dedup, minPoints, coneTolDeg, minR2, 0.55);
+      if (!best) return null;
+
+      const nNull = 199;
+      const rng = _mulberry32Js((0x517CC1B7 ^ Math.imul(dedup.length, 2654435761)) >>> 0);
+      let exceed = 0;
+      const obsStat = best.stat - 1e-9;
+      for (let b = 0; b < nNull; b++) {
+        const simPts = [];
+        for (let i = 0; i < dedup.length; i++) {
+          const r = dedup[i][3];
+          const th = rng() * 2.0 * Math.PI;
+          const sx = r * Math.sin(th);
+          const sy = r * Math.cos(th);
+          let sDup = false;
+          for (let j = 0; j < simPts.length; j++) {
+            if (Math.hypot(sx - simPts[j][0], sy - simPts[j][1]) < 18.0) { sDup = true; break; }
+          }
+          if (!sDup) {
+            simPts.push([sx, sy, ((th * 180.0 / Math.PI) + 360.0) % 180.0]);
+          }
+        }
+        const simBest = _scanAlignmentCoreJs(simPts, minPoints, coneTolDeg, minR2, 0.55);
+        if (simBest && simBest.stat >= obsStat) exceed++;
+      }
+      const pVal = (1.0 + exceed) / (nNull + 1.0);
+      if (pVal > 0.05) return null;
+
+      const strike = ((Math.atan2(best.vx, best.vy) * 180.0 / Math.PI) + 360.0) % 180.0;
+      let corridorWarning = null;
+      if (Array.isArray(corridorAzimuthsDeg)) {
+        for (let i = 0; i < corridorAzimuthsDeg.length; i++) {
+          const cMod = ((Number(corridorAzimuthsDeg[i]) % 180.0) + 180.0) % 180.0;
+          const diff = Math.abs(strike - cMod);
+          const dMin = Math.min(diff, 180.0 - diff);
+          if (dMin <= 10.0) {
+            corridorWarning = `Parallels mapped road/corridor (${Math.round(cMod)}°, Δ=${dMin.toFixed(1)}°) — check verge survivorship bias`;
+            break;
+          }
+        }
+      }
+
+      const out = {
+        count: best.count,
+        r2: Number(best.r2.toFixed(3)),
+        p_value: Number(pVal.toFixed(3)),
+        max_gap_ratio: Number(best.maxGapRatio.toFixed(2)),
+        azimuth_deg: Number(strike.toFixed(0)),
+        reciprocal_deg: Number(((strike + 180.0) % 360.0).toFixed(0)),
+        span_m: Math.round(best.spanM)
+      };
+      if (corridorWarning) out.corridor_warning = corridorWarning;
+      return out;
+    }
+
+    function computeHorizonStackAndAlignment(easting, northing, radiusM = 2500.0, corridorAzimuthsDeg = null) {
+      const e = Number(easting);
+      const n = Number(northing);
+      if (!archContextReady || !Number.isFinite(e) || !Number.isFinite(n) || archNhleSpatial.length === 0) {
+        return { totalWithinRadius: 0, palimpsestCount: 0, byHorizon: {}, alignment: null };
+      }
+      const startIdx = _lowerBoundSpatialEasting(e - radiusM);
+      const maxE = e + radiusM;
+      const r2Max = radiusM * radiusM;
+      const byHorizon = {};
+      const nearPts = [];
+      let total = 0;
+      let palimpsestCount = 0;
+
+      for (let i = startIdx; i < archNhleSpatial.length; i++) {
+        const row = archNhleSpatial[i];
+        const re = row[1];
+        if (re > maxE) break;
+        const rn = row[2];
+        const dx = re - e;
+        const dy = rn - n;
+        const d2 = dx * dx + dy * dy;
+        if (d2 > r2Max) continue;
+        const distM = Math.sqrt(d2);
+        const packedH = Number(row[3] || 0);
+        const primaryIdx = packedH >= 8 ? (packedH & 7) : packedH;
+        const hMask = packedH >= 8 ? (packedH >>> 3) : (1 << primaryIdx);
+        const sIdx = row[4];
+        const deg = ((Math.atan2(dx, dy) * 180.0 / Math.PI) + 360.0) % 360.0;
+        const brg = _COMPASS_16_CTX[Math.round(deg / 22.5) % 16];
+        total++;
+
+        let bitsSet = 0;
+        for (let b = 0; b < archHorizons.length; b++) {
+          if (!(hMask & (1 << b))) continue;
+          bitsSet++;
+          const hCode = archHorizons[b] || "later_prehistoric";
+          if (!byHorizon[hCode]) {
+            byHorizon[hCode] = {
+              horizon_idx: b,
+              label: archHorizonLabels[b] || hCode,
+              count: 0,
+              closest: null
+            };
+          }
+          byHorizon[hCode].count++;
+          if (!byHorizon[hCode].closest || distM < byHorizon[hCode].closest.dist_m) {
+            byHorizon[hCode].closest = {
+              list_entry: row[0],
+              name: row[6],
+              subtype_label: archSubtypeLabels[sIdx] || "Monument",
+              dist_m: Math.round(distM),
+              bearing: brg
+            };
+          }
+        }
+        if (bitsSet > 1) palimpsestCount++;
+
+        if (distM <= 1500.0) {
+          nearPts.push({ list_entry: row[0], easting: re, northing: rn, dist_m: distM, horizon_idx: primaryIdx, horizon_mask: hMask, name: row[6] });
+        }
+      }
+      const alignment = _detectCollinearAlignmentJs(e, n, nearPts, 1500.0, corridorAzimuthsDeg);
+      return { totalWithinRadius: total, palimpsestCount, byHorizon, alignment };
+    }
+
+    function classifyTaphonomicRegimeJs(cand) {
+      const rel = Number((cand && cand.est_local_relief_m) || 0.0);
+      const absRel = Math.abs(rel);
+      const ndsm = Number((cand && cand.est_surface_prominence_m) || 0.0);
+      const hasCrop = Boolean(cand && cand.has_distinct_cropmark);
+      const exg = Math.abs(Number((cand && cand.cropmark_ring_exg_diff) || 0.0));
+      const lum = Math.abs(Number((cand && cand.soilmark_core_lum_diff) || 0.0));
+      const envList = ((cand && cand.nearby_environmental_features) || []).concat((cand && cand.osm_confounder_matches) || []);
+      const envTxt = envList.map((m) => `${(m && m.subtype) || ""} ${(m && m.name) || ""}`).join(" ").toLowerCase();
+      const hintsTxt = ((cand && cand.environmental_confounder_hints) || []).join(" ").toLowerCase();
+
+      const alerts = [];
+      if (envList.some((m) => m && Number(m.distance_m || 999) <= 90 && /highway=|railway=/.test(String(m.subtype || "")))) {
+        alerts.push("Adjacent road/trackway cut (≤90 m)");
+      }
+      if (envList.some((m) => m && Number(m.distance_m || 999) <= 160 && /quarry|mineshaft|spoil_heap|landfill/.test(String(m.subtype || "")))) {
+        alerts.push("Extractive quarry/mining margin (≤160 m)");
+      }
+      if (cand && cand.has_lidar_tin_facet) {
+        alerts.push("Sparse ground-return TIN facet");
+      }
+
+      const isWood = ndsm >= 2.0 || envTxt.includes("natural=wood") || envTxt.includes("landuse=forest") || hintsTxt.includes("woodland/canopy");
+      if (isWood) {
+        return { badgeClass: "badge-nhle", label: "Sub-Canopy Protected", detail: `Woodland/scrub cover (nDSM ${ndsm.toFixed(2)} m) shielded ${rel >= 0 ? "+" : ""}${rel.toFixed(2)} m relief from deep ploughing`, alerts };
+      }
+      if (absRel >= 0.55) {
+        return { badgeClass: "badge-nhle", label: "Upstanding Relief", detail: `Unploughed pasture/moorland/range survival (${rel >= 0 ? "+" : ""}${rel.toFixed(2)} m relief, nDSM ${ndsm.toFixed(2)} m)`, alerts };
+      }
+      if (absRel < 0.35 && (hasCrop || exg >= 0.025 || lum >= 0.025)) {
+        return { badgeClass: "badge-osm", label: "Plough-Levelled Cropmark", detail: `Cultivation-reduced surface (${rel >= 0 ? "+" : ""}${rel.toFixed(2)} m); subsurface ditch/bank active in 16 m crop/soil contrast`, alerts };
+      }
+      return { badgeClass: "badge-unid", label: "Plough-Spread Micro-Relief", detail: `Low-amplitude earthwork (${rel >= 0 ? "+" : ""}${rel.toFixed(2)} m relief, nDSM ${ndsm.toFixed(2)} m)`, alerts };
+    }
+
+    function queryNearbyLiteratureClaims(cand, radiusM = 4500.0) {
+      if (!cand || cand.easting == null || cand.northing == null || archLiteratureClaims.length === 0) return [];
+      const ce = Number(cand.easting);
+      const cn = Number(cand.northing);
+      const matchedId = (cand.matched_monument && cand.matched_monument.list_entry) ? Number(cand.matched_monument.list_entry) : null;
+      const hits = [];
+      for (let i = 0; i < archLiteratureClaims.length; i++) {
+        const c = archLiteratureClaims[i];
+        const dx = Number(c.easting) - ce;
+        const dy = Number(c.northing) - cn;
+        const distM = Math.hypot(dx, dy);
+        if (distM <= radiusM || (matchedId && c.nhle_list_entry === matchedId)) {
+          const deg = ((Math.atan2(dx, dy) * 180.0 / Math.PI) + 360.0) % 360.0;
+          const brg = _COMPASS_16_CTX[Math.round(deg / 22.5) % 16];
+          hits.push({ claim: c, dist_m: Math.round(distM), bearing: brg });
+        }
+      }
+      hits.sort((a, b) => a.dist_m - b.dist_m);
+      return hits.slice(0, 5);
+    }
+
+    let archEnrReady = false;
+    let enrSupRegimes = [];
+    let enrSupLabels = [];
+    let enrC14Dates = [];
+    let enrAimMtypes = [];
+    let enrAimEvidences = [];
+    let enrAimUnscheduled = [];
+    let enrWwiiTypes = [];
+    let enrWwiiDefence = [];
+    let enrPasObjVocab = [];
+    let enrPasKmCells = [];
+    let enrPasDistricts = [];
+    let enrRiverNames = [];
+    let enrSupLex = [];
+    let enrSiteHydroSup = {};
+    let enrHydro5kmGrid = [];
+    let enrReportTypes = [];
+    let enrInvestigationReports = [];
+
+    function initLandscapeEnrichmentIndex(enrPayload) {
+      if (!enrPayload || typeof enrPayload !== "object") return;
+      enrSupRegimes = enrPayload.superficial_regimes || [];
+      enrSupLabels = enrPayload.superficial_regime_labels || [];
+      enrC14Dates = enrPayload.c14_dates || [];
+      enrAimMtypes = enrPayload.aim_mtypes || [];
+      enrAimEvidences = enrPayload.aim_evidences || [];
+      enrAimUnscheduled = enrPayload.aim_unscheduled || [];
+      enrWwiiTypes = enrPayload.wwii_types || [];
+      enrWwiiDefence = enrPayload.wwii_defence || [];
+      enrPasObjVocab = enrPayload.pas_obj_vocab || [];
+      enrPasKmCells = enrPayload.pas_km_cells || [];
+      enrPasDistricts = enrPayload.pas_districts || [];
+      enrRiverNames = enrPayload.river_names || [];
+      enrSupLex = enrPayload.superficial_lex || [];
+      enrSiteHydroSup = enrPayload.site_hydro_superficial || {};
+      enrHydro5kmGrid = enrPayload.hydro_5km_grid || [];
+      enrReportTypes = enrPayload.report_types || [];
+      enrInvestigationReports = enrPayload.investigation_reports || [];
+      archEnrReady = true;
+    }
+
+    function _lowerBoundFirstCol(arr, minVal) {
+      let lo = 0;
+      let hi = arr.length;
+      while (lo < hi) {
+        const mid = (lo + hi) >>> 1;
+        if (arr[mid][0] < minVal) lo = mid + 1;
+        else hi = mid;
+      }
+      return lo;
+    }
+
+    function _findExactFirstCol(arr, keyVal) {
+      const idx = _lowerBoundFirstCol(arr, keyVal);
+      return (idx < arr.length && arr[idx][0] === keyVal) ? arr[idx] : null;
+    }
+
+    function _formatCalRangeJs(sYr, eYr) {
+      if (sYr < 0 && eYr < 0) return `${Math.abs(sYr)}–${Math.abs(eYr)} cal BC`;
+      if (sYr > 0 && eYr > 0) return `cal AD ${sYr}–${eYr}`;
+      return `${Math.abs(sYr)} cal BC – cal AD ${eYr}`;
+    }
+
+    function queryLandscapeEnrichment(cand) {
+      const empty = {
+        c14Dates: [],
+        aimUnscheduled: { countWithin2500m: 0, onSiteMatch: null, closest: [] },
+        wwiiConfounders: { countWithin1500m: 0, closeAlert: null, closest: [] },
+        pasMaterial: null,
+        hydroSuperficial: null,
+        investigationReports: []
+      };
+      if (!archEnrReady || !cand || cand.easting == null || cand.northing == null) return empty;
+      const ce = Number(cand.easting);
+      const cn = Number(cand.northing);
+      if (!Number.isFinite(ce) || !Number.isFinite(cn)) return empty;
+
+      // 1. Radiocarbon (14C) dates within 3.5 km
+      const c14Hits = [];
+      const c14R = 3500.0;
+      for (let i = _lowerBoundFirstCol(enrC14Dates, ce - c14R); i < enrC14Dates.length; i++) {
+        const r = enrC14Dates[i];
+        if (r[0] > ce + c14R) break;
+        const dx = r[0] - ce, dy = r[1] - cn;
+        const distM = Math.hypot(dx, dy);
+        if (distM <= c14R) {
+          const brg = _COMPASS_16_CTX[Math.round((((Math.atan2(dx, dy) * 180.0 / Math.PI) + 360.0) % 360.0) / 22.5) % 16];
+          c14Hits.push({
+            bp: r[2],
+            err: r[3],
+            cal_start: r[4],
+            cal_end: r[5],
+            cal_label: _formatCalRangeJs(r[4], r[5]),
+            lab_id: r[6],
+            material: r[7],
+            site_name: r[8],
+            dist_m: Math.round(distM),
+            bearing: brg
+          });
+        }
+      }
+      c14Hits.sort((a, b) => a.dist_m - b.dist_m);
+
+      // 2. HE AIM / NRHE unscheduled Prehistoric & Roman sites within 2.5 km
+      const aimR = 2500.0;
+      let aimCount = 0;
+      const aimNear = [];
+      for (let i = _lowerBoundFirstCol(enrAimUnscheduled, ce - aimR); i < enrAimUnscheduled.length; i++) {
+        const r = enrAimUnscheduled[i];
+        if (r[0] > ce + aimR) break;
+        const dx = r[0] - ce, dy = r[1] - cn;
+        const distM = Math.hypot(dx, dy);
+        if (distM <= aimR) {
+          aimCount++;
+          if (distM <= 900.0 || aimNear.length < 4) {
+            const brg = _COMPASS_16_CTX[Math.round((((Math.atan2(dx, dy) * 180.0 / Math.PI) + 360.0) % 360.0) / 22.5) % 16];
+            aimNear.push({
+              mtype: enrAimMtypes[r[3]] || "ENCLOSURE",
+              evidence: enrAimEvidences[r[4]] || "CROPMARK",
+              ref: r[5] || "",
+              dist_m: Math.round(distM),
+              bearing: brg
+            });
+          }
+        }
+      }
+      aimNear.sort((a, b) => a.dist_m - b.dist_m);
+      const onSiteAim = (aimNear.length > 0 && aimNear[0].dist_m <= 110) ? aimNear[0] : null;
+
+      // 3. WWII / 20th-Century Military Confounders within 1.5 km
+      const wwiiR = 1500.0;
+      let wwiiCount = 0;
+      const wwiiNear = [];
+      for (let i = _lowerBoundFirstCol(enrWwiiDefence, ce - wwiiR); i < enrWwiiDefence.length; i++) {
+        const r = enrWwiiDefence[i];
+        if (r[0] > ce + wwiiR) break;
+        const dx = r[0] - ce, dy = r[1] - cn;
+        const distM = Math.hypot(dx, dy);
+        if (distM <= wwiiR) {
+          wwiiCount++;
+          if (distM <= 350.0 || wwiiNear.length < 3) {
+            const brg = _COMPASS_16_CTX[Math.round((((Math.atan2(dx, dy) * 180.0 / Math.PI) + 360.0) % 360.0) / 22.5) % 16];
+            wwiiNear.push({
+              wtype: enrWwiiTypes[r[2]] || "MILITARY DEFENCE",
+              ref: r[3] || "",
+              dist_m: Math.round(distM),
+              bearing: brg
+            });
+          }
+        }
+      }
+      wwiiNear.sort((a, b) => a.dist_m - b.dist_m);
+      const closeWwii = (wwiiNear.length > 0 && wwiiNear[0].dist_m <= 190) ? wwiiNear[0] : null;
+
+      // 4. PAS & British Museum Bronze Age 3x3 km neighborhood + nearest English PAS district baseline
+      const kmE = Math.floor(ce / 1000.0);
+      const kmN = Math.floor(cn / 1000.0);
+      let baLocal = 0;
+      let hoardLocal = 0;
+      let topObj = "";
+      let bestCellCnt = 0;
+      for (let de = -1; de <= 1; de++) {
+        for (let dn = -1; dn <= 1; dn++) {
+          const hitCell = _findExactFirstCol(enrPasKmCells, (kmE + de) * 10000 + (kmN + dn));
+          if (hitCell) {
+            baLocal += hitCell[1];
+            hoardLocal += hitCell[2];
+            if (hitCell[1] > bestCellCnt) {
+              bestCellCnt = hitCell[1];
+              topObj = enrPasObjVocab[hitCell[3]] || "Bronze Metalwork";
+            }
+          }
+        }
+      }
+      let bestDist = Infinity;
+      let nearDistrict = null;
+      for (let i = 0; i < enrPasDistricts.length; i++) {
+        const dr = enrPasDistricts[i];
+        const d = Math.hypot(dr[0] - ce, dr[1] - cn);
+        if (d < bestDist) {
+          bestDist = d;
+          nearDistrict = dr;
+        }
+      }
+      let pasMaterial = null;
+      if (nearDistrict || baLocal > 0) {
+        const dens = nearDistrict ? Number(nearDistrict[5]) : 0;
+        const bias = dens >= 2.5 ? "High" : (dens >= 0.8 ? "Moderate" : "Low");
+        pasMaterial = {
+          ba_finds_3km: baLocal,
+          ba_hoards_3km: hoardLocal,
+          top_ba_object: topObj,
+          district_name: nearDistrict ? nearDistrict[6] : "",
+          district_pas_total: nearDistrict ? nearDistrict[2] : 0,
+          district_ia_coins: nearDistrict ? nearDistrict[3] : 0,
+          district_roman_coins: nearDistrict ? nearDistrict[4] : 0,
+          pas_per_km2: dens,
+          detectorist_bias: bias
+        };
+      }
+
+      // 5. OS Open Rivers hydrology + BGS Superficial Quaternary deposit taphonomy
+      const gKey = String((cand && cand.os_grid_ref) || "").toUpperCase().replace(/\s+/g, "");
+      let hydroSuperficial = null;
+      const exactHs = gKey ? enrSiteHydroSup[gKey] : null;
+      if (exactHs) {
+        const regCode = enrSupRegimes[exactHs[3]] || "exposed_bedrock";
+        hydroSuperficial = {
+          dist_water_m: exactHs[0],
+          bearing: _COMPASS_16_CTX[exactHs[1] % 16] || "",
+          river_name: enrRiverNames[exactHs[2]] || "Local watercourse",
+          regime_code: regCode,
+          regime_label: enrSupLabels[exactHs[3]] || regCode,
+          superficial_lex: enrSupLex[exactHs[4]] || "Unmasked Bedrock",
+          burial_hazard: regCode === "alluvial_or_peat_masked" || regCode === "aeolian_blown_sand"
+        };
+      } else {
+        const k5 = Math.floor(ce / 5000.0) * 1000 + Math.floor(cn / 5000.0);
+        const fbHs = _findExactFirstCol(enrHydro5kmGrid, k5);
+        if (fbHs) {
+          const regCode = enrSupRegimes[fbHs[2]] || "exposed_bedrock";
+          hydroSuperficial = {
+            dist_water_m: fbHs[1],
+            bearing: "",
+            river_name: enrRiverNames[fbHs[4]] || "Local watercourse",
+            regime_code: regCode,
+            regime_label: enrSupLabels[fbHs[2]] || regCode,
+            superficial_lex: enrSupLex[fbHs[3]] || "Unmasked Bedrock",
+            burial_hazard: regCode === "alluvial_or_peat_masked" || regCode === "aeolian_blown_sand"
+          };
+        }
+      }
+
+      // 6. Historic England Investigation, Geophysics & Scientific Dating Reports within 3.5 km
+      const repR = 3500.0;
+      const repHits = [];
+      for (let i = _lowerBoundFirstCol(enrInvestigationReports, ce - repR); i < enrInvestigationReports.length; i++) {
+        const r = enrInvestigationReports[i];
+        if (r[0] > ce + repR) break;
+        const dx = r[0] - ce, dy = r[1] - cn;
+        const distM = Math.hypot(dx, dy);
+        if (distM <= repR) {
+          const brg = _COMPASS_16_CTX[Math.round((((Math.atan2(dx, dy) * 180.0 / Math.PI) + 360.0) % 360.0) / 22.5) % 16];
+          repHits.push({
+            report_type: enrReportTypes[r[2]] || "Archaeological Assessment",
+            report_num: r[3],
+            title: r[4],
+            url: `https://historicengland.org.uk/research/results/reports/${encodeURIComponent(r[3])}`,
+            dist_m: Math.round(distM),
+            bearing: brg
+          });
+        }
+      }
+      repHits.sort((a, b) => a.dist_m - b.dist_m);
+
+      return {
+        c14Dates: c14Hits.slice(0, 4),
+        aimUnscheduled: { countWithin2500m: aimCount, onSiteMatch: onSiteAim, closest: aimNear.slice(0, 3) },
+        wwiiConfounders: { countWithin1500m: wwiiCount, closeAlert: closeWwii, closest: wwiiNear.slice(0, 2) },
+        pasMaterial,
+        hydroSuperficial,
+        investigationReports: repHits.slice(0, 3)
+      };
+    }
+    // --- END ARCH CONTEXT ENGINE ---
+
+    let liveGpsActive = false;
+    let liveGpsLocating = false;
+    let liveGpsFollow = false;
+    let liveGpsSortNearMe = false;
+    let liveGpsFix = null;
+    let liveGpsError = null;
+    let webGeoWatchId = null;
+    let lastNearMeSortPoint = null;
+    let pendingInitialZoomLevel = 15;
+    let hasAppliedInitialGpsZoom = false;
+    let gpsMapControlBtnEl = null;
+    let nearbyRadiusKm = 15;
+    let nearbyIncludeKnown = true;
+    let gpsNearbyDrawerOpen = true;
+    let nearbyOriginMode = "auto"; // "auto" (GPS / searched place) or "map_center"
+
+    function getEffectiveNearbyOrigin() {
+      const searchEl = document.getElementById("searchSiteInput");
+      const typed = searchEl ? parseLatLonQuery(searchEl.value) : null;
+      if (typed) {
+        const bng = wgs84ToBng(typed.lat, typed.lon);
+        const ngr = bng ? bngToOsGridRef(bng.easting, bng.northing, 10) : null;
+        return { lat: typed.lat, lon: typed.lon, label: ngr || `${typed.lat.toFixed(4)}, ${typed.lon.toFixed(4)}`, kind: "typed" };
+      }
+      if (nearbyOriginMode === "map_center" && map) {
+        const c = map.getCenter();
+        const bng = wgs84ToBng(c.lat, c.lng);
+        const ngr = bng ? bngToOsGridRef(bng.easting, bng.northing, 10) : null;
+        return { lat: c.lat, lon: c.lng, label: ngr ? `Map Center (${ngr})` : `Map Center (${c.lat.toFixed(4)}, ${c.lng.toFixed(4)})`, kind: "map_center" };
+      }
+      if (liveGpsActive && liveGpsFix) {
+        return {
+          lat: liveGpsFix.lat,
+          lon: liveGpsFix.lon,
+          label: liveGpsFix.osGridRef ? `GPS ${liveGpsFix.osGridRef}` : `GPS ${liveGpsFix.lat.toFixed(4)}, ${liveGpsFix.lon.toFixed(4)}`,
+          kind: "gps"
+        };
+      }
+      if (nearMeOrigin && nearMeOrigin.lat != null && nearMeOrigin.lon != null) {
+        return {
+          lat: Number(nearMeOrigin.lat),
+          lon: Number(nearMeOrigin.lon),
+          label: nearMeOrigin.label || `${Number(nearMeOrigin.lat).toFixed(4)}, ${Number(nearMeOrigin.lon).toFixed(4)}`,
+          kind: "place"
+        };
+      }
+      return null;
+    }
+
+    function getNearbyCombinedFeatures(includeKnown = nearbyIncludeKnown) {
+      const pools = geojsonFeatures
+        .filter((f) => f && f.properties && matchesTab(f.properties, "unidentified"))
+        .concat(romanFeatures.filter((f) => f && f.properties && matchesTab(f.properties, "unidentified")))
+        .concat(enclosureFeatures.filter((f) => f && f.properties && matchesTab(f.properties, "unidentified")));
+      const combined = includeKnown ? pools.concat(getSourceFeaturesForTab("known")) : pools;
+      return deduplicateCombinedFeatures(combined, "nearby");
+    }
+
+    function computeGpsNearbyItems(origin) {
+      if (!origin) return { items: [], nearestAnyKm: null };
+      const opEl = document.getElementById("opSelect");
+      const op = opEl ? opEl.value : "fpr_0.01";
+      const src = getNearbyCombinedFeatures(nearbyIncludeKnown);
+      let nearestAnyKm = null;
+      const items = [];
+      src.forEach((f) => {
+        const p = f && f.properties;
+        if (!p || p.lat == null || p.lon == null) return;
+        if (op === "fpr_0.01" && !p.passes_fpr_0_01) return;
+        const distKm = haversineKm(origin.lat, origin.lon, Number(p.lat), Number(p.lon));
+        if (nearestAnyKm === null || distKm < nearestAnyKm) nearestAnyKm = distKm;
+        if (nearbyRadiusKm > 0 && distKm > nearbyRadiusKm) return;
+        const brg = compassBearingDeg(origin.lat, origin.lon, Number(p.lat), Number(p.lon));
+        items.push({ feature: f, props: p, distKm, brg });
+      });
+      items.sort((a, b) => a.distKm - b.distKm);
+      return { items, nearestAnyKm };
+    }
+
+    function renderNearbyTabControlsBar() {
+      const bar = document.getElementById("nearbyTabControls");
+      if (!bar) return;
+      if (currentTab !== "nearby") {
+        bar.classList.add("hidden");
+        bar.innerHTML = "";
+        return;
+      }
+      bar.classList.remove("hidden");
+      const origin = getEffectiveNearbyOrigin();
+      const originStatus = origin
+        ? `<span><strong>Origin:</strong> ${origin.label}</span>`
+        : (liveGpsLocating
+          ? `<span><strong>Origin:</strong> Acquiring GPS fix…</span>`
+          : `<span style="color:var(--orange);font-weight:600;">No GPS origin set — tap <em>Use My GPS</em> or <em>Use Map Center</em></span>`);
+      const radOpts = [
+        [2, "≤ 2 km"],
+        [5, "≤ 5 km"],
+        [15, "≤ 15 km"],
+        [30, "≤ 30 km"],
+        [50, "≤ 50 km"],
+        [0, "Any distance"]
+      ].map(([val, lbl]) => `<option value="${val}" ${nearbyRadiusKm === val ? "selected" : ""}>${lbl}</option>`).join("");
+
+      bar.innerHTML = `
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          ${originStatus}
+          <label style="display:inline-flex;align-items:center;gap:4px;width:auto;">
+            Radius:
+            <select id="tabNearbyRadiusSelect" style="width:auto;padding:2px 6px;font-size:11.5px;">${radOpts}</select>
+          </label>
+          <label style="display:inline-flex;align-items:center;gap:4px;width:auto;cursor:pointer;">
+            <input type="checkbox" id="chkTabNearbyKnown" ${nearbyIncludeKnown ? "checked" : ""} style="margin:0;" />
+            ☆ Include Known
+          </label>
+        </div>
+        <div style="display:flex;gap:4px;flex-wrap:wrap;">
+          <button type="button" class="btn-link ${origin && origin.kind === 'gps' ? 'btn-gps-active' : ''}" id="btnNearbyUseGps" style="cursor:pointer;padding:2px 7px;font-size:11px;">◎ Use My GPS</button>
+          <button type="button" class="btn-link ${nearbyOriginMode === 'map_center' ? 'btn-gps-active' : ''}" id="btnNearbyUseMapCenter" style="cursor:pointer;padding:2px 7px;font-size:11px;" title="Rank sites around the current map crosshairs">⊹ Use Map Center</button>
+        </div>
+      `;
+      const radSel = document.getElementById("tabNearbyRadiusSelect");
+      if (radSel) {
+        radSel.addEventListener("change", () => {
+          nearbyRadiusKm = Number(radSel.value);
+          tableRenderLimit = TABLE_PAGE_SIZE;
+          renderActiveView(true);
+          renderGpsNearbyPanel();
+        });
+      }
+      const chkKn = document.getElementById("chkTabNearbyKnown");
+      if (chkKn) {
+        chkKn.addEventListener("change", () => {
+          nearbyIncludeKnown = chkKn.checked;
+          tableRenderLimit = TABLE_PAGE_SIZE;
+          renderActiveView(true);
+          renderGpsNearbyPanel();
+        });
+      }
+      const btnUseGps = document.getElementById("btnNearbyUseGps");
+      if (btnUseGps) {
+        btnUseGps.addEventListener("click", () => {
+          nearbyOriginMode = "auto";
+          startLiveGps({ centerMap: true, zoomLevel: 12, sortNearMe: true });
+          renderActiveView(true);
+        });
+      }
+      const btnUseCenter = document.getElementById("btnNearbyUseMapCenter");
+      if (btnUseCenter) {
+        btnUseCenter.addEventListener("click", () => {
+          nearbyOriginMode = nearbyOriginMode === "map_center" ? "auto" : "map_center";
+          tableRenderLimit = TABLE_PAGE_SIZE;
+          renderActiveView(true);
+        });
+      }
+    }
+
+    function activateNearbyTab(scrollToCard = false) {
+      nearbyOriginMode = "auto";
+      currentTab = "nearby";
+      tableRenderLimit = TABLE_PAGE_SIZE;
+      document.querySelectorAll(".tab-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === "nearby");
+      });
+      const tabBtn = document.getElementById("tabBtnNearby");
+      if (tabBtn) tabBtn.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+      if (!getEffectiveNearbyOrigin() && !liveGpsActive) {
+        startLiveGps({ centerMap: true, zoomLevel: 12, sortNearMe: true });
+      }
+      renderActiveView(true);
+      if (scrollToCard) {
+        const card = document.getElementById("candidatesSectionCard");
+        if (card) card.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    function renderGpsNearbyPanel() {
+      const panel = document.getElementById("gpsNearbyPanel");
+      if (!panel) return;
+      if (!liveGpsActive || !liveGpsFix || !gpsNearbyDrawerOpen) {
+        panel.classList.add("hidden");
+        panel.innerHTML = "";
+        return;
+      }
+      const prevScrollEl = document.getElementById("gpsNearbyListScroll");
+      const prevScrollTop = prevScrollEl ? prevScrollEl.scrollTop : 0;
+
+      const gpsOrigin = {
+        lat: liveGpsFix.lat,
+        lon: liveGpsFix.lon,
+        label: liveGpsFix.osGridRef || "GPS"
+      };
+      const { items, nearestAnyKm } = computeGpsNearbyItems(gpsOrigin);
+      const shown = items.slice(0, 40);
+      const radOpts = [
+        [2, "2 km"],
+        [5, "5 km"],
+        [15, "15 km"],
+        [30, "30 km"],
+        [50, "50 km"],
+        [0, "All"]
+      ].map(([val, lbl]) => `<option value="${val}" ${nearbyRadiusKm === val ? "selected" : ""}>${lbl}</option>`).join("");
+
+      const rowsHtml = shown.length > 0
+        ? shown.map(({ props: p, distKm, brg }) => {
+          const key = featureKey(p);
+          const isSel = key === selectedFeatureKey;
+          const st = scoreScaledStyle(p.confidence, currentScoreScaleMin, currentScoreScaleMax, p);
+          const card = compassCardinal(brg);
+          const brgStr = `${String(Math.round(brg) % 360).padStart(3, "0")}°`;
+          const labelTxt = (p.matched_monument && p.matched_monument.name)
+            ? `★ ${p.matched_monument.name}`
+            : formatClass(p.predicted_class);
+          const relStr = `${p.est_local_relief_m > 0 ? "+" : ""}${p.est_local_relief_m} m`;
+          return `
+            <div class="gps-nearby-row ${isSel ? "selected-nearby" : ""}" data-nearby-key="${key}">
+              <span class="gps-nearby-vec">${formatDistanceHuman(distKm)} ${card} <span class="muted" style="font-weight:400;">(${brgStr})</span></span>
+              <span class="gps-nearby-title"><span style="color:${st.strokeColor};font-weight:700;">${st.glyph}</span> <strong>${p.os_grid_ref}</strong> · <span class="muted">${labelTxt}</span></span>
+              <span class="gps-nearby-meta">${Number(p.confidence || 0).toFixed(2)} · ${relStr}</span>
+            </div>
+          `;
+        }).join("")
+        : `<div class="muted" style="padding:5px 4px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+             <span>No sites within ${nearbyRadiusKm} km${nearestAnyKm != null ? ` (nearest is ${formatDistanceHuman(nearestAnyKm)} away)` : ""}.</span>
+             ${nearbyRadiusKm > 0 ? '<button type="button" class="btn-link" id="btnExpandNearbyRadius" style="cursor:pointer;padding:1px 7px;font-size:10.5px;">Show All Distances</button>' : ""}
+           </div>`;
+
+      panel.classList.remove("hidden");
+      panel.innerHTML = `
+        <div class="gps-nearby-header">
+          <div>
+            <strong>◎ Nearby Sites</strong>
+            <span class="muted">(${items.length}${nearbyRadiusKm > 0 ? ` within ${nearbyRadiusKm} km` : " total"})</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <label style="display:inline-flex;align-items:center;gap:3px;width:auto;font-size:10.5px;">
+              <span class="muted">Radius:</span>
+              <select id="gpsNearbyRadiusSel" style="width:auto;padding:1px 4px;font-size:10.5px;">${radOpts}</select>
+            </label>
+            <label style="display:inline-flex;align-items:center;gap:3px;width:auto;font-size:10.5px;cursor:pointer;" title="Include rediscovered Scheduled Monuments &amp; OSM archaeology">
+              <input type="checkbox" id="chkGpsNearbyKnown" ${nearbyIncludeKnown ? "checked" : ""} style="margin:0;" />
+              <span>☆ Known</span>
+            </label>
+            <button type="button" class="btn-link" id="btnGpsNearbyOpenTab" style="cursor:pointer;padding:1px 6px;font-size:10.5px;" title="Open full Nearby tab in Step 1 table (with GPX export &amp; filters)">Full Tab ↘</button>
+          </div>
+        </div>
+        <div class="gps-nearby-list" id="gpsNearbyListScroll">${rowsHtml}</div>
+      `;
+
+      const nextScrollEl = document.getElementById("gpsNearbyListScroll");
+      if (nextScrollEl && prevScrollTop > 0) {
+        nextScrollEl.scrollTop = prevScrollTop;
+      }
+
+      const itemByKey = new Map(shown.map((it) => [featureKey(it.props), it.props]));
+      panel.querySelectorAll("[data-nearby-key]").forEach((rowEl) => {
+        rowEl.addEventListener("click", () => {
+          const p = itemByKey.get(rowEl.dataset.nearbyKey);
+          if (!p) return;
+          liveGpsFollow = false;
+          selectCandidate(p, false, true);
+          if (p.lat != null && p.lon != null) {
+            map.stop();
+            map.setView([Number(p.lat), Number(p.lon)], Math.max(map.getZoom() || 6, 15));
+          }
+          updateGpsUiReadouts();
+        });
+      });
+
+      const radSel = document.getElementById("gpsNearbyRadiusSel");
+      if (radSel) {
+        radSel.addEventListener("change", () => {
+          nearbyRadiusKm = Number(radSel.value);
+          renderGpsNearbyPanel();
+          if (currentTab === "nearby") {
+            tableRenderLimit = TABLE_PAGE_SIZE;
+            renderActiveView(true);
+          } else {
+            updateTabCounts();
+          }
+          updateGpsUiReadouts();
+        });
+      }
+      const chkKn = document.getElementById("chkGpsNearbyKnown");
+      if (chkKn) {
+        chkKn.addEventListener("change", () => {
+          nearbyIncludeKnown = chkKn.checked;
+          renderGpsNearbyPanel();
+          if (currentTab === "nearby") {
+            tableRenderLimit = TABLE_PAGE_SIZE;
+            renderActiveView(true);
+          } else {
+            updateTabCounts();
+          }
+          updateGpsUiReadouts();
+        });
+      }
+      const btnExpand = document.getElementById("btnExpandNearbyRadius");
+      if (btnExpand) {
+        btnExpand.addEventListener("click", () => {
+          nearbyRadiusKm = 0;
+          renderGpsNearbyPanel();
+          if (currentTab === "nearby") renderActiveView(true);
+          updateGpsUiReadouts();
+        });
+      }
+      const btnOpenTab = document.getElementById("btnGpsNearbyOpenTab");
+      if (btnOpenTab) {
+        btnOpenTab.addEventListener("click", () => activateNearbyTab(true));
+      }
+    }
+
+    function hasAndroidNativeGps() {
+      return Boolean(
+        window.MegalithAndroid &&
+        typeof window.MegalithAndroid.hasNativeGps === "function" &&
+        window.MegalithAndroid.hasNativeGps()
+      );
+    }
+
+    function computePointAtBearingMeters(lat, lon, bearingDeg, distMeters) {
+      const R = 6371000.0;
+      const d = distMeters / R;
+      const brng = (bearingDeg * Math.PI) / 180.0;
+      const phi1 = (lat * Math.PI) / 180.0;
+      const lam1 = (lon * Math.PI) / 180.0;
+      const phi2 = Math.asin(Math.sin(phi1) * Math.cos(d) + Math.cos(phi1) * Math.sin(d) * Math.cos(brng));
+      const lam2 = lam1 + Math.atan2(
+        Math.sin(brng) * Math.sin(d) * Math.cos(phi1),
+        Math.cos(d) - Math.sin(phi1) * Math.sin(phi2)
+      );
+      return [(phi2 * 180.0) / Math.PI, (lam2 * 180.0) / Math.PI];
+    }
+
+    function formatGpsCopyString(fix) {
+      if (!fix) return "";
+      const accPart = fix.accuracy != null ? ` (±${Math.round(fix.accuracy)} m)` : "";
+      const altPart = fix.altitude != null ? ` · ${Math.round(fix.altitude)} m OD` : "";
+      if (fix.osGridRef && fix.bng) {
+        return `${fix.osGridRef} | BNG E ${Math.round(fix.bng.easting)}, N ${Math.round(fix.bng.northing)} | WGS84 ${fix.lat.toFixed(6)}, ${fix.lon.toFixed(6)}${accPart}${altPart}`;
+      }
+      return `WGS84 ${fix.lat.toFixed(6)}, ${fix.lon.toFixed(6)}${accPart}${altPart}`;
+    }
+
+    function renderGpsMapLayer() {
+      gpsLayer.clearLayers();
+      if (!liveGpsActive || !liveGpsFix) return;
+      const { lat, lon, accuracy, heading, altitude, osGridRef, bng } = liveGpsFix;
+
+      // 1. Dashed sightline to selected monument when one is selected
+      if (selectedCandidateObj && selectedCandidateObj.lat != null && selectedCandidateObj.lon != null) {
+        const cLat = Number(selectedCandidateObj.lat);
+        const cLon = Number(selectedCandidateObj.lon);
+        L.polyline([[lat, lon], [cLat, cLon]], {
+          pane: "gpsPane",
+          color: "#0284c7",
+          weight: 1.8,
+          opacity: 0.78,
+          dashArray: "6,5",
+          interactive: false
+        }).addTo(gpsLayer);
+      }
+
+      // 2. Horizontal GPS accuracy circle (in real ground metres)
+      if (accuracy != null && Number.isFinite(accuracy) && accuracy > 1.0 && accuracy <= 25000.0) {
+        L.circle([lat, lon], {
+          pane: "gpsPane",
+          radius: accuracy,
+          color: "#0284c7",
+          weight: 1.2,
+          opacity: 0.55,
+          fillColor: "#38bdf8",
+          fillOpacity: 0.14,
+          interactive: false
+        }).addTo(gpsLayer);
+      }
+
+      // 3. Heading indicator ray when device provides a valid course/bearing
+      if (heading != null && Number.isFinite(heading) && heading >= 0.0 && heading < 360.0) {
+        const z = map.getZoom() || 14;
+        const rayMeters = Math.max(12.0, Math.min(800.0, 28.0 * Math.pow(2, 16 - Math.min(18, z))));
+        const tipPt = computePointAtBearingMeters(lat, lon, heading, rayMeters);
+        L.polyline([[lat, lon], tipPt], {
+          pane: "gpsPane",
+          color: "#0284c7",
+          weight: 3.0,
+          opacity: 0.92,
+          interactive: false
+        }).addTo(gpsLayer);
+      }
+
+      // 4. High-contrast ringed position dot
+      const accTxt = accuracy != null ? `±${Math.round(accuracy)} m` : "fix";
+      const altTxt = altitude != null ? ` · ${Math.round(altitude)} m OD` : "";
+      const hdgTxt = (heading != null && Number.isFinite(heading) && heading >= 0)
+        ? ` · Heading ${String(Math.round(heading)).padStart(3, "0")}° (${compassCardinal(heading)})`
+        : "";
+      const ngrLine = osGridRef && bng
+        ? `<strong>${osGridRef}</strong> <span class="muted">(E ${Math.round(bng.easting)}, N ${Math.round(bng.northing)})</span><br/>`
+        : "";
+      const posDot = L.circleMarker([lat, lon], {
+        pane: "gpsPane",
+        radius: 8.0,
+        color: "#ffffff",
+        weight: 2.6,
+        opacity: 1.0,
+        fillColor: "#0284c7",
+        fillOpacity: 1.0
+      });
+      posDot.bindTooltip(
+        `<strong>◎ Your GPS Position</strong><br/>${ngrLine}WGS84: ${lat.toFixed(5)}, ${lon.toFixed(5)} (${accTxt}${altTxt}${hdgTxt})`
+      );
+      posDot.addTo(gpsLayer);
+    }
+
+    function updateInspectorGpsReadout() {
+      const el = document.getElementById("inspectorGpsVector");
+      if (!el) return;
+      if (!liveGpsActive || !liveGpsFix || !selectedCandidateObj || selectedCandidateObj.lat == null || selectedCandidateObj.lon == null) {
+        el.classList.add("hidden");
+        el.innerHTML = "";
+        return;
+      }
+      const cLat = Number(selectedCandidateObj.lat);
+      const cLon = Number(selectedCandidateObj.lon);
+      const distKm = haversineKm(liveGpsFix.lat, liveGpsFix.lon, cLat, cLon);
+      const brg = compassBearingDeg(liveGpsFix.lat, liveGpsFix.lon, cLat, cLon);
+      const card = compassCardinal(brg);
+      const brgStr = `${String(Math.round(brg) % 360).padStart(3, "0")}°`;
+      const accStr = liveGpsFix.accuracy != null ? ` · GPS ±${Math.round(liveGpsFix.accuracy)} m` : "";
+      const myLocStr = liveGpsFix.osGridRef ? ` from <strong>${liveGpsFix.osGridRef}</strong>` : "";
+      el.classList.remove("hidden");
+      el.innerHTML = `<strong>◎ Field Bearing:</strong> <strong>${formatDistanceHuman(distKm)} ${card} (${brgStr})</strong>${myLocStr}${accStr}`;
+    }
+
+    function updateGpsUiReadouts() {
+      const btnMapGps = document.getElementById("btnMapGps");
+      const btnNearMe = document.getElementById("btnNearMe");
+      const hud = document.getElementById("gpsStatusHud");
+
+      if (btnMapGps) {
+        btnMapGps.classList.toggle("btn-gps-active", liveGpsActive && liveGpsFollow);
+        if (!liveGpsActive) {
+          btnMapGps.textContent = "◎ My GPS";
+        } else if (liveGpsLocating && !liveGpsFix) {
+          btnMapGps.textContent = "◎ Locating…";
+        } else if (liveGpsFollow) {
+          btnMapGps.textContent = "◉ GPS Active";
+        } else {
+          btnMapGps.textContent = "◎ Center GPS";
+        }
+      }
+
+      if (gpsMapControlBtnEl) {
+        gpsMapControlBtnEl.classList.toggle("gps-following", Boolean(liveGpsActive && liveGpsFollow));
+        gpsMapControlBtnEl.classList.toggle("gps-unfollowed", Boolean(liveGpsActive && !liveGpsFollow));
+        gpsMapControlBtnEl.title = !liveGpsActive
+          ? "Show live GPS position on map"
+          : (liveGpsFollow ? "Following your GPS position (click to stop GPS)" : "Re-center map & follow your GPS position");
+      }
+
+      if (btnNearMe && liveGpsSortNearMe && liveGpsFix) {
+        btnNearMe.textContent = "Near Me ✓";
+        btnNearMe.classList.add("btn-gps-active");
+      } else if (btnNearMe && !nearMeOrigin) {
+        btnNearMe.textContent = "Near Me";
+        btnNearMe.classList.remove("btn-gps-active");
+      }
+
+      updateInspectorGpsReadout();
+
+      if (!hud) return;
+      if (!liveGpsActive && !liveGpsError) {
+        hud.classList.add("hidden");
+        hud.innerHTML = "";
+        renderGpsNearbyPanel();
+        return;
+      }
+      hud.classList.remove("hidden");
+
+      if (liveGpsError && !liveGpsFix) {
+        const canOpenSettings = hasAndroidNativeGps() && typeof window.MegalithAndroid.openLocationSettings === "function" && liveGpsError.code === 2;
+        hud.innerHTML = `
+          <div style="color:var(--orange);font-weight:600;">
+            ⚠ GPS: ${liveGpsError.message}
+          </div>
+          <div style="display:flex;gap:4px;flex-wrap:wrap;">
+            ${canOpenSettings ? '<button type="button" class="btn-link" id="btnGpsOpenSettings" style="cursor:pointer;padding:2px 7px;font-size:11px;">Location Settings ↗</button>' : ""}
+            <button type="button" class="btn-link" id="btnGpsRetry" style="cursor:pointer;padding:2px 7px;font-size:11px;">Retry</button>
+            <button type="button" class="btn-link" id="btnGpsDismissErr" style="cursor:pointer;padding:2px 7px;font-size:11px;">Dismiss ✕</button>
+          </div>
+        `;
+        const setBtn = document.getElementById("btnGpsOpenSettings");
+        if (setBtn) {
+          setBtn.addEventListener("click", () => {
+            liveGpsActive = true;
+            liveGpsLocating = true;
+            liveGpsError = null;
+            window.MegalithAndroid.openLocationSettings();
+            updateGpsUiReadouts();
+          });
+        }
+        const retryBtn = document.getElementById("btnGpsRetry");
+        if (retryBtn) {
+          retryBtn.addEventListener("click", () => startLiveGps({ centerMap: true, zoomLevel: 15, sortNearMe: liveGpsSortNearMe }));
+        }
+        const disBtn = document.getElementById("btnGpsDismissErr");
+        if (disBtn) {
+          disBtn.addEventListener("click", () => {
+            liveGpsError = null;
+            stopLiveGps();
+          });
+        }
+        return;
+      }
+
+      if (!liveGpsFix) {
+        renderGpsNearbyPanel();
+        hud.innerHTML = `
+          <div style="display:inline-flex;align-items:center;gap:6px;">
+            <span class="gps-dot-live"></span>
+            <span><strong>Acquiring GPS fix…</strong> <span class="muted">Waiting for GNSS / location provider</span></span>
+          </div>
+          <button type="button" class="btn-link" id="btnGpsHudStop" style="cursor:pointer;padding:2px 7px;font-size:11px;">Cancel ✕</button>
+        `;
+        const cancelBtn = document.getElementById("btnGpsHudStop");
+        if (cancelBtn) cancelBtn.addEventListener("click", stopLiveGps);
+        return;
+      }
+
+      const f = liveGpsFix;
+      const primaryLoc = f.osGridRef
+        ? `<strong>${f.osGridRef}</strong> <span class="muted">(${f.lat.toFixed(5)}, ${f.lon.toFixed(5)})</span>`
+        : `<strong>${f.lat.toFixed(5)}, ${f.lon.toFixed(5)}</strong>`;
+      const accBadge = f.accuracy != null ? ` · <span class="muted">±${Math.round(f.accuracy)} m</span>` : "";
+      const altBadge = f.altitude != null ? ` · <span class="muted">${Math.round(f.altitude)} m OD</span>` : "";
+      const hdgBadge = (f.heading != null && Number.isFinite(f.heading) && f.heading >= 0)
+        ? ` · <span class="muted">${String(Math.round(f.heading)).padStart(3, "0")}° ${compassCardinal(f.heading)}</span>`
+        : "";
+
+      let targetSpan = "";
+      if (selectedCandidateObj && selectedCandidateObj.lat != null && selectedCandidateObj.lon != null) {
+        const distKm = haversineKm(f.lat, f.lon, Number(selectedCandidateObj.lat), Number(selectedCandidateObj.lon));
+        const brg = compassBearingDeg(f.lat, f.lon, Number(selectedCandidateObj.lat), Number(selectedCandidateObj.lon));
+        const card = compassCardinal(brg);
+        const brgStr = `${String(Math.round(brg) % 360).padStart(3, "0")}°`;
+        targetSpan = ` · <span style="color:var(--accent);font-weight:600;" title="Straight-line distance and compass bearing from your GPS position to ${selectedCandidateObj.os_grid_ref || 'selected site'}">→ ${formatDistanceHuman(distKm)} ${card} (${brgStr}) to ${selectedCandidateObj.os_grid_ref || "site"}</span>`;
+      }
+
+      const nearbyCount = computeGpsNearbyItems({ lat: f.lat, lon: f.lon }).items.length;
+
+      hud.innerHTML = `
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0;">
+          <span class="gps-dot-live" title="Live GPS active (${f.provider || 'geolocation'})"></span>
+          <span>${primaryLoc}${accBadge}${altBadge}${hdgBadge}${targetSpan}</span>
+        </div>
+        <div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;">
+          <button type="button" class="btn-link ${gpsNearbyDrawerOpen ? 'btn-gps-active' : ''}" id="btnGpsHudNearbyToggle" style="cursor:pointer;padding:2px 6px;font-size:10.5px;" title="Show or hide the live Nearby Sites list right below this bar">Nearby (${nearbyCount}) ${gpsNearbyDrawerOpen ? "▴" : "▾"}</button>
+          <button type="button" class="btn-link ${liveGpsFollow ? 'btn-gps-active' : ''}" id="btnGpsHudCenter" style="cursor:pointer;padding:2px 6px;font-size:10.5px;" title="Center map on your GPS position and follow movement">${liveGpsFollow ? "Following ✓" : "Center"}</button>
+          ${selectedCandidateObj && selectedCandidateObj.lat != null ? '<button type="button" class="btn-link" id="btnGpsHudFitTarget" style="cursor:pointer;padding:2px 6px;font-size:10.5px;" title="Fit both your GPS position and the selected site on the map">Fit Target</button>' : ""}
+          <button type="button" class="btn-link ${liveGpsSortNearMe ? 'btn-gps-active' : ''}" id="btnGpsHudSort" style="cursor:pointer;padding:2px 6px;font-size:10.5px;" title="Sort candidate table by distance from your live GPS position">${liveGpsSortNearMe ? "Sorted Near ✓" : "Sort Nearest"}</button>
+          <button type="button" class="btn-link" id="btnGpsHudCopy" style="cursor:pointer;padding:2px 6px;font-size:10.5px;" title="Copy your current OS Grid Ref &amp; WGS84 coordinates">Copy GPS</button>
+          <button type="button" class="btn-link" id="btnGpsHudStop" style="cursor:pointer;padding:2px 6px;font-size:10.5px;" title="Stop GPS tracking">Stop ✕</button>
+        </div>
+      `;
+
+      const btnNearbyTog = document.getElementById("btnGpsHudNearbyToggle");
+      if (btnNearbyTog) {
+        btnNearbyTog.addEventListener("click", () => {
+          gpsNearbyDrawerOpen = !gpsNearbyDrawerOpen;
+          updateGpsUiReadouts();
+        });
+      }
+
+      const btnCenter = document.getElementById("btnGpsHudCenter");
+      if (btnCenter) {
+        btnCenter.addEventListener("click", () => {
+          liveGpsFollow = true;
+          map.stop();
+          map.setView([f.lat, f.lon], Math.max(map.getZoom() || 6, 15));
+          updateGpsUiReadouts();
+        });
+      }
+      const btnFit = document.getElementById("btnGpsHudFitTarget");
+      if (btnFit && selectedCandidateObj && selectedCandidateObj.lat != null && selectedCandidateObj.lon != null) {
+        btnFit.addEventListener("click", () => {
+          liveGpsFollow = false;
+          map.stop();
+          map.fitBounds([[f.lat, f.lon], [Number(selectedCandidateObj.lat), Number(selectedCandidateObj.lon)]], {
+            padding: [42, 42],
+            maxZoom: 16
+          });
+          updateGpsUiReadouts();
+        });
+      }
+      const btnSort = document.getElementById("btnGpsHudSort");
+      if (btnSort) {
+        btnSort.addEventListener("click", () => {
+          liveGpsSortNearMe = !liveGpsSortNearMe;
+          if (liveGpsSortNearMe) {
+            nearMeOrigin = { lat: f.lat, lon: f.lon, label: f.osGridRef || "GPS" };
+            lastNearMeSortPoint = { lat: f.lat, lon: f.lon };
+          } else {
+            nearMeOrigin = null;
+            lastNearMeSortPoint = null;
+          }
+          tableRenderLimit = TABLE_PAGE_SIZE;
+          renderActiveView(true);
+          updateGpsUiReadouts();
+        });
+      }
+      const btnCopy = document.getElementById("btnGpsHudCopy");
+      if (btnCopy && navigator.clipboard) {
+        btnCopy.addEventListener("click", () => {
+          navigator.clipboard.writeText(formatGpsCopyString(f)).then(() => {
+            btnCopy.textContent = "Copied!";
+            setTimeout(() => {
+              if (document.getElementById("btnGpsHudCopy") === btnCopy) btnCopy.textContent = "Copy GPS";
+            }, 1500);
+          });
+        });
+      }
+      const btnStop = document.getElementById("btnGpsHudStop");
+      if (btnStop) {
+        btnStop.addEventListener("click", stopLiveGps);
+      }
+      renderGpsNearbyPanel();
+    }
+
+    function handleIncomingGpsFix(raw) {
+      if (!liveGpsActive || !raw) return;
+      const lat = Number(raw.lat);
+      const lon = Number(raw.lon);
+      if (!Number.isFinite(lat) || !Number.isFinite(lon)) return;
+
+      const bng = wgs84ToBng(lat, lon);
+      const osGridRef = bng ? bngToOsGridRef(bng.easting, bng.northing, 10) : null;
+      liveGpsFix = {
+        lat,
+        lon,
+        accuracy: (raw.accuracy != null && Number.isFinite(Number(raw.accuracy)) && Number(raw.accuracy) > 0) ? Number(raw.accuracy) : null,
+        altitude: (raw.altitude != null && Number.isFinite(Number(raw.altitude))) ? Number(raw.altitude) : null,
+        heading: (raw.heading != null && Number.isFinite(Number(raw.heading)) && Number(raw.heading) >= 0) ? Number(raw.heading) : null,
+        speed: (raw.speed != null && Number.isFinite(Number(raw.speed))) ? Number(raw.speed) : null,
+        provider: raw.provider || "geolocation",
+        timestamp: raw.timestamp || Date.now(),
+        bng,
+        osGridRef
+      };
+      liveGpsLocating = false;
+      liveGpsError = null;
+
+      if (liveGpsFollow) {
+        map.stop();
+        if (!hasAppliedInitialGpsZoom) {
+          hasAppliedInitialGpsZoom = true;
+          map.setView([lat, lon], Math.max(map.getZoom() || 6, pendingInitialZoomLevel));
+        } else {
+          map.panTo([lat, lon], { animate: true });
+        }
+      }
+
+      if (liveGpsSortNearMe || currentTab === "nearby") {
+        const movedKm = lastNearMeSortPoint
+          ? haversineKm(lastNearMeSortPoint.lat, lastNearMeSortPoint.lon, lat, lon)
+          : 999.0;
+        if (movedKm >= 0.025 || !nearMeOrigin) {
+          const wasFirst = !lastNearMeSortPoint;
+          if (liveGpsSortNearMe) {
+            nearMeOrigin = { lat, lon, label: osGridRef || "GPS" };
+          }
+          lastNearMeSortPoint = { lat, lon };
+          if (wasFirst) tableRenderLimit = TABLE_PAGE_SIZE;
+          renderActiveView(wasFirst);
+        } else {
+          updateTabCounts();
+        }
+      } else {
+        updateTabCounts();
+      }
+
+      renderGpsMapLayer();
+      updateGpsUiReadouts();
+    }
+
+    function handleIncomingGpsError(code, message) {
+      liveGpsLocating = false;
+      let friendly = message || "Unable to determine GPS position";
+      if (code === 1) {
+        friendly = "Location permission denied — grant permission or type lat,lon in Search";
+      } else if (code === 2) {
+        friendly = message || "GPS / Location unavailable — check device location settings";
+      } else if (code === 3) {
+        friendly = "GPS fix timed out — move to open sky or retry";
+      }
+      liveGpsError = { code: code || 0, message: friendly };
+      if (!liveGpsFix) {
+        liveGpsActive = false;
+        liveGpsFollow = false;
+      }
+      updateGpsUiReadouts();
+    }
+
+    window.__onAndroidGpsFix = function (payload) {
+      handleIncomingGpsFix(payload);
+    };
+    window.__onAndroidGpsError = function (err) {
+      if (err && typeof err === "object") {
+        handleIncomingGpsError(Number(err.code || 0), String(err.message || ""));
+      } else {
+        handleIncomingGpsError(0, String(err || "Android GPS error"));
+      }
+    };
+
+    function startWebWatchPosition(highAccuracy) {
+      if (!navigator.geolocation) {
+        handleIncomingGpsError(0, "Geolocation unavailable (HTTPS required) — or type lat,lon in Search");
+        return;
+      }
+      if (webGeoWatchId !== null) {
+        try { navigator.geolocation.clearWatch(webGeoWatchId); } catch (_e) {}
+        webGeoWatchId = null;
+      }
+      webGeoWatchId = navigator.geolocation.watchPosition(
+        (pos) => {
+          const c = pos.coords || {};
+          handleIncomingGpsFix({
+            lat: c.latitude,
+            lon: c.longitude,
+            accuracy: c.accuracy,
+            altitude: c.altitude,
+            heading: c.heading,
+            speed: c.speed,
+            provider: highAccuracy ? "web_gnss" : "web_coarse",
+            timestamp: pos.timestamp || Date.now()
+          });
+        },
+        (err) => {
+          if (highAccuracy && err && err.code === 3 && !liveGpsFix) {
+            // Fallback to coarse/network geolocation on desktop Wi-Fi when GNSS times out
+            startWebWatchPosition(false);
+            return;
+          }
+          handleIncomingGpsError(err ? err.code : 0, err ? err.message : "");
+        },
+        {
+          enableHighAccuracy: highAccuracy,
+          maximumAge: highAccuracy ? 5000 : 20000,
+          timeout: highAccuracy ? 16000 : 12000
+        }
+      );
+    }
+
+    function startLiveGps(opts = {}) {
+      const centerMap = opts.centerMap !== false;
+      const zoomLevel = opts.zoomLevel || 15;
+      const sortNearMe = Boolean(opts.sortNearMe);
+
+      liveGpsError = null;
+      if (sortNearMe) {
+        liveGpsSortNearMe = true;
+      }
+      if (liveGpsActive && liveGpsFix) {
+        if (centerMap) {
+          liveGpsFollow = true;
+          map.stop();
+          map.setView([liveGpsFix.lat, liveGpsFix.lon], Math.max(map.getZoom() || 6, zoomLevel));
+        }
+        if (sortNearMe) {
+          nearMeOrigin = { lat: liveGpsFix.lat, lon: liveGpsFix.lon, label: liveGpsFix.osGridRef || "GPS" };
+          lastNearMeSortPoint = { lat: liveGpsFix.lat, lon: liveGpsFix.lon };
+          tableRenderLimit = TABLE_PAGE_SIZE;
+          renderActiveView(true);
+        }
+        renderGpsMapLayer();
+        updateGpsUiReadouts();
+        return;
+      }
+
+      liveGpsActive = true;
+      liveGpsLocating = true;
+      liveGpsFollow = centerMap;
+      pendingInitialZoomLevel = zoomLevel;
+      hasAppliedInitialGpsZoom = false;
+      updateGpsUiReadouts();
+
+      if (hasAndroidNativeGps()) {
+        try {
+          window.MegalithAndroid.startGpsUpdates();
+          return;
+        } catch (_err) {
+          // Fall back to standard WebView Geolocation API if bridge call fails
+        }
+      }
+      startWebWatchPosition(true);
+    }
+
+    function stopLiveGps() {
+      liveGpsActive = false;
+      liveGpsLocating = false;
+      liveGpsFollow = false;
+      liveGpsFix = null;
+      hasAppliedInitialGpsZoom = false;
+      if (webGeoWatchId !== null && navigator.geolocation) {
+        try { navigator.geolocation.clearWatch(webGeoWatchId); } catch (_e) {}
+      }
+      webGeoWatchId = null;
+      if (hasAndroidNativeGps() && typeof window.MegalithAndroid.stopGpsUpdates === "function") {
+        try { window.MegalithAndroid.stopGpsUpdates(); } catch (_e) {}
+      }
+      if (liveGpsSortNearMe) {
+        liveGpsSortNearMe = false;
+        nearMeOrigin = null;
+        lastNearMeSortPoint = null;
+        tableRenderLimit = TABLE_PAGE_SIZE;
+        renderActiveView(true);
+      }
+      gpsLayer.clearLayers();
+      updateGpsUiReadouts();
+    }
+
+    function handleGpsControlToggle() {
+      if (!liveGpsActive) {
+        startLiveGps({ centerMap: true, zoomLevel: 15, sortNearMe: false });
+      } else if (!liveGpsFollow && liveGpsFix) {
+        liveGpsFollow = true;
+        map.stop();
+        map.setView([liveGpsFix.lat, liveGpsFix.lon], Math.max(map.getZoom() || 6, 15));
+        updateGpsUiReadouts();
+      } else {
+        stopLiveGps();
+      }
+    }
+
+    map.on("dragstart", () => {
+      if (liveGpsFollow) {
+        liveGpsFollow = false;
+        updateGpsUiReadouts();
+      }
+    });
+    map.on("zoomend", () => {
+      if (liveGpsActive && liveGpsFix && liveGpsFix.heading != null) {
+        renderGpsMapLayer();
+      }
+    });
+
+    const GpsLocateControl = L.Control.extend({
+      options: { position: "topleft" },
+      onAdd: function () {
+        const container = L.DomUtil.create("div", "leaflet-bar leaflet-control");
+        const btn = L.DomUtil.create("a", "leaflet-control-gps-btn", container);
+        btn.href = "#";
+        btn.role = "button";
+        btn.setAttribute("aria-label", "Live GPS position");
+        btn.title = "Show live GPS position on map";
+        btn.textContent = "◎";
+        L.DomEvent.disableClickPropagation(container);
+        L.DomEvent.on(btn, "click", (ev) => {
+          L.DomEvent.preventDefault(ev);
+          handleGpsControlToggle();
+        });
+        gpsMapControlBtnEl = btn;
+        return container;
+      }
+    });
+    map.addControl(new GpsLocateControl());
+
     function fieldWalkabilityBadge(p) {
       const rel = Math.abs(Number((p && p.est_local_relief_m) || 0));
       const signedRel = `${Number(p.est_local_relief_m || 0) > 0 ? "+" : ""}${p.est_local_relief_m} m`;
@@ -2020,7 +4094,21 @@
         ((p.nearby_nhle_monuments || []).map((m) => `${m.name} ${m.list_entry}`).join(" ")),
         ((p.megalithic_portal_matches || []).map((m) => `${m.name} ${m.sid} ${m.site_type}`).join(" "))
       ].join(" ").toLowerCase();
-      return hay.includes(qLow);
+      if (hay.includes(qLow)) return true;
+      if (archLiteratureClaims.length > 0 && p.easting != null && p.northing != null) {
+        for (let i = 0; i < archLiteratureClaims.length; i++) {
+          const cl = archLiteratureClaims[i];
+          if (
+            (cl.site_name && cl.site_name.toLowerCase().includes(qLow)) ||
+            (cl.structured_assertion && cl.structured_assertion.toLowerCase().includes(qLow))
+          ) {
+            if (Math.hypot(Number(cl.easting) - Number(p.easting), Number(cl.northing) - Number(p.northing)) <= 2500.0) {
+              return true;
+            }
+          }
+        }
+      }
+      return false;
     }
 
     function xmlEsc(s) {
@@ -3038,51 +5126,281 @@
         <div style="margin-top:6px;font-size:12px;color:var(--text);">
           <strong>Spatial Cross-Check:</strong> ${contextNote(p)}
         </div>
+        <div id="inspectorGpsVector" class="hidden" style="margin-top:5px;font-size:12px;color:var(--accent);"></div>
         ${p.case_study_note ? `<div style="margin-top:6px;padding:7px 9px;background:var(--green-soft);border:1px solid var(--green-border);border-radius:4px;font-size:12px;">${p.case_study_note}</div>` : ""}
+      `;
+
+      const eqDiamM = Math.round(2.0 * Math.sqrt(Math.max(Number(p.area_m2 || 16.0), 1.0) / Math.PI));
+      const taph = classifyTaphonomicRegimeJs(p);
+      const ringPill = p.ring_barrow_score != null && Number(p.ring_barrow_score) > 0.15
+        ? `<span class="kv-pill" title="Concentric annular profile: central 4m relief, bank rim 4m, ditch 4m">Ring <strong>${Number(p.ring_barrow_score).toFixed(2)}</strong> (${p.ring_inner4_m != null ? `in ${Number(p.ring_inner4_m) >= 0 ? "+" : ""}${Number(p.ring_inner4_m).toFixed(2)}m, rim +${Number(p.ring_rim4_m || 0).toFixed(2)}m` : (p.ring_type || "annular")})</span>`
+        : "";
+      const cropPill = (p.cropmark_ring_exg_diff != null || p.soilmark_core_lum_diff != null)
+        ? `<span class="kv-pill" title="16 m aerial Excess-Green ring-ditch anomaly and soilmark core luminance contrast">ΔExG <strong>${Number(p.cropmark_ring_exg_diff || 0) >= 0 ? "+" : ""}${(Number(p.cropmark_ring_exg_diff || 0) * 100).toFixed(1)}%</strong> · ΔL <strong>${Number(p.soilmark_core_lum_diff || 0) >= 0 ? "+" : ""}${(Number(p.soilmark_core_lum_diff || 0) * 100).toFixed(1)}%</strong></span>`
+        : "";
+
+      const localCorridors = [];
+      if (ancientRoadsGeoJSON && Array.isArray(ancientRoadsGeoJSON.features) && p.lat != null && p.lon != null) {
+        const cosLat = Math.cos(Number(p.lat) * Math.PI / 180.0);
+        for (let fi = 0; fi < ancientRoadsGeoJSON.features.length; fi++) {
+          const g = ancientRoadsGeoJSON.features[fi] && ancientRoadsGeoJSON.features[fi].geometry;
+          if (!g) continue;
+          const lines = g.type === "LineString" ? [g.coordinates] : (g.type === "MultiLineString" ? g.coordinates : []);
+          for (let li = 0; li < lines.length; li++) {
+            const coords = lines[li];
+            for (let ci = 0; ci < coords.length - 1; ci++) {
+              const mxLon = 0.5 * (coords[ci][0] + coords[ci + 1][0]);
+              const mxLat = 0.5 * (coords[ci][1] + coords[ci + 1][1]);
+              if (Math.abs(mxLat - p.lat) > 0.003 || Math.abs(mxLon - p.lon) > 0.005) continue;
+              const dxE = (coords[ci + 1][0] - coords[ci][0]) * 111320.0 * cosLat;
+              const dyN = (coords[ci + 1][1] - coords[ci][1]) * 110540.0;
+              if (Math.hypot(dxE, dyN) >= 20.0) {
+                localCorridors.push(((Math.atan2(dxE, dyN) * 180.0 / Math.PI) + 360.0) % 180.0);
+              }
+            }
+          }
+        }
+      }
+
+      const stackData = (p.easting != null && p.northing != null)
+        ? computeHorizonStackAndAlignment(p.easting, p.northing, 2500.0, localCorridors)
+        : { totalWithinRadius: 0, palimpsestCount: 0, byHorizon: {}, alignment: null };
+      const horizonRowsHtml = archContextReady
+        ? (archHorizons.filter((hKey) => stackData.byHorizon[hKey]).map((hKey) => {
+          const hInfo = stackData.byHorizon[hKey];
+          const cl = hInfo.closest;
+          const clHtml = cl
+            ? `<a href="https://historicengland.org.uk/listing/the-list/list-entry/${cl.list_entry}" target="_blank" rel="noopener" title="${cl.name.replace(/"/g, '&quot;')}">${cl.name.length > 42 ? cl.name.slice(0, 40) + "…" : cl.name}</a> <span class="muted">(${cl.dist_m} m ${cl.bearing})</span>`
+            : "";
+          const shortHorizonLbl = hInfo.label.split(" (")[0]
+            .replace("Late Neolithic / Chalcolithic", "Late Neolithic")
+            .replace("Early Medieval – Modern", "Medieval – Modern")
+            .replace("Middle Bronze – Iron Age", "Mid Bronze – Iron Age");
+          return `
+            <div class="horizon-row">
+              <span style="white-space:nowrap;flex-shrink:0;"><strong>${shortHorizonLbl}</strong> <span class="badge badge-unid">${hInfo.count}</span></span>
+              <span style="text-align:right;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${clHtml}</span>
+            </div>
+          `;
+        }).join("") || '<div class="muted">0 Scheduled Monuments within 2.5 km</div>')
+        : '<div class="muted">Loading 20,003-monument NHLE horizon index…</div>';
+
+      const alignmentBannerHtml = stackData.alignment
+        ? `<div style="margin-top:5px;padding:4px 7px;background:var(--gold-soft);border:1px solid var(--gold-border);border-radius:4px;font-size:11.5px;">
+             <strong>Axial Monument Alignment:</strong> <strong>${stackData.alignment.count} sites</strong> collinear along <strong>${String(stackData.alignment.azimuth_deg).padStart(3, "0")}°–${String(stackData.alignment.reciprocal_deg).padStart(3, "0")}°</strong> (span ${stackData.alignment.span_m} m, PCA R²=${stackData.alignment.r2}, null p=${stackData.alignment.p_value})
+             ${stackData.alignment.corridor_warning ? `<div style="margin-top:2px;color:var(--orange);">⚠ ${stackData.alignment.corridor_warning}</div>` : ""}
+           </div>`
+        : "";
+
+      const parallels = queryMorphometricParallels(p, 4);
+      const parallelsHtml = archContextReady
+        ? (parallels.length > 0 ? parallels.map((pr) => {
+          const prDiam = Math.round(2.0 * Math.sqrt(Math.max(pr.area_m2 || 16, 1) / Math.PI));
+          const panBtn = (pr.lat != null && pr.lon != null)
+            ? `<button type="button" class="row-copy-btn" data-pan-lat="${pr.lat}" data-pan-lon="${pr.lon}" title="Pan interactive 1 m LiDAR map to ${pr.ngr} (${pr.county})">Pan</button>`
+            : "";
+          const rankLbl = pr.null_percentile != null
+            ? `Top ${pr.null_percentile.toFixed(1)}% · ${pr.distance_sigma.toFixed(2)}σ`
+            : `${(pr.similarity * 100).toFixed(1)}%`;
+          return `
+            <div class="parallel-row">
+              <div style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+                <span class="badge badge-nhle" title="Observed-feature standardized Euclidean distance (${pr.distance_sigma}σ across ${pr.shared_dims || 12} shared morphometric dims; closer than ${(100 - (pr.null_percentile || 0)).toFixed(1)}% of random NHLE pairs)">${rankLbl}</span>
+                <a href="https://historicengland.org.uk/listing/the-list/list-entry/${pr.list_entry}" target="_blank" rel="noopener" title="${pr.name.replace(/"/g, '&quot;')} (NHLE #${pr.list_entry}, ${pr.ngr})"><strong>${pr.name.length > 44 ? pr.name.slice(0, 42) + "…" : pr.name}</strong></a>
+                <span class="muted">(${pr.county})</span>
+              </div>
+              <div style="display:inline-flex;align-items:center;gap:5px;white-space:nowrap;">
+                <span class="muted">⌀ ${prDiam}m · ${pr.elongation}× · ${pr.relief_m >= 0 ? "+" : ""}${pr.relief_m}m</span>
+                ${panBtn}
+              </div>
+            </div>
+          `;
+        }).join("") : '<div class="muted">No morphometric parallels indexed</div>')
+        : '<div class="muted">Loading 4,931 Int8 NHLE morphometric vectors…</div>';
+
+      const enrData = queryLandscapeEnrichment(p);
+      const nearbyClaims = queryNearbyLiteratureClaims(p, 4500.0);
+      const EPISTEMIC_BADGES = {
+        scheduled_record: '<span class="badge badge-nhle">Scheduled Record</span>',
+        excavated_assemblage: '<span class="badge badge-osm">Excavated Assemblage</span>',
+        lidar_observable: '<span class="badge badge-osm">LiDAR Observable</span>',
+        unverified_hypothesis: '<span class="badge badge-unid">Hypothesis · Undated</span>'
+      };
+      const MODALITY_LABELS = {
+        confirmed: "Confirmed",
+        probable: "Probable",
+        hypothesized: "Hypothesized",
+        undated_unexcavated: "Undated",
+        contested: "Contested"
+      };
+      const invReports = enrData.investigationReports || [];
+      const hasClaimsOrReports = nearbyClaims.length > 0 || invReports.length > 0;
+      const claimsBoxHtml = hasClaimsOrReports
+        ? `
+          <div class="context-sheet-box full-span">
+            <div class="context-sheet-title">
+              <span>Grounded Landscape &amp; Survey Claims (≤ 4.5 km)</span>
+              <span>${nearbyClaims.length > 0 ? `${nearbyClaims.length} cited` : ""}${nearbyClaims.length > 0 && invReports.length > 0 ? " · " : ""}${invReports.length > 0 ? `${invReports.length} HE/OASIS reports` : ""}</span>
+            </div>
+            ${nearbyClaims.map(({ claim: cl, dist_m, bearing }) => {
+              const epB = EPISTEMIC_BADGES[cl.epistemic_status] || '<span class="badge badge-unid">Claim</span>';
+              const skipDupMod = cl.epistemic_status === "unverified_hypothesis" && (cl.modality === "undated_unexcavated" || cl.modality === "hypothesized");
+              const modLbl = (!skipDupMod && cl.modality && MODALITY_LABELS[cl.modality])
+                ? ` <span class="kv-pill" style="padding:0 5px;font-size:10px;">${MODALITY_LABELS[cl.modality]}</span>`
+                : "";
+              const distLbl = dist_m < 45 ? "on-site" : `${dist_m < 1000 ? `${dist_m} m` : `${(dist_m / 1000).toFixed(1)} km`} ${bearing}`;
+              const nhleLink = cl.nhle_list_entry
+                ? ` · <a href="https://historicengland.org.uk/listing/the-list/list-entry/${cl.nhle_list_entry}" target="_blank" rel="noopener">NHLE #${cl.nhle_list_entry}</a>`
+                : (cl.mp_sid ? ` · <a href="https://www.megalithic.co.uk/article.php?sid=${cl.mp_sid}" target="_blank" rel="noopener">MP #${cl.mp_sid}</a>` : "");
+              const quoteHtml = cl.evidence_quote
+                ? `<div class="muted" style="font-size:11px;font-style:italic;line-height:1.3;">“${cl.evidence_quote}”</div>`
+                : "";
+              return `
+                <div class="claim-row" style="flex-direction:column;align-items:stretch;gap:2px;padding:4px 0;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+                    <span>${epB}${modLbl} <strong>${cl.site_name}</strong> <span class="muted">(${cl.os_grid_ref} · ${distLbl})${nhleLink}</span></span>
+                    <span style="display:inline-flex;gap:5px;align-items:center;">
+                      <button type="button" class="row-copy-btn" data-pan-lat="${cl.lat}" data-pan-lon="${cl.lon}" title="Pan 1 m LiDAR map to ${cl.site_name}">Pan</button>
+                      <a href="${cl.citation.url}" target="_blank" rel="noopener" style="font-size:11px;white-space:nowrap;" title="${cl.citation.title.replace(/"/g, '&quot;')} (${cl.citation.author})">[${cl.citation.source_id} @ ${cl.citation.timestamp_hms} ↗]</a>
+                    </span>
+                  </div>
+                  <div style="color:var(--text);line-height:1.35;">${cl.structured_assertion}</div>
+                  ${quoteHtml}
+                </div>
+              `;
+            }).join("")}
+            ${invReports.map((rp) => {
+              const rpDist = rp.dist_m < 45 ? "on-site" : `${rp.dist_m < 1000 ? `${rp.dist_m} m` : `${(rp.dist_m / 1000).toFixed(1)} km`} ${rp.bearing}`;
+              return `
+                <div class="claim-row" style="padding:3px 0;">
+                  <div style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+                    <span class="badge badge-osm">${rp.report_type}</span>
+                    <strong>${rp.title}</strong>
+                    <span class="muted">(${rpDist})</span>
+                  </div>
+                  <a href="${rp.url}" target="_blank" rel="noopener" style="font-size:11px;white-space:nowrap;">[HE Report #${rp.report_num} ↗]</a>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `
+        : "";
+
+      let mpLinksHtml = "";
+      if (p.megalithic_portal_matches && p.megalithic_portal_matches.length > 0) {
+        const mpItems = p.megalithic_portal_matches.slice(0, 3).map((mp) =>
+          `<a href="${mp.url}" target="_blank" rel="noopener">${mp.name} (#${mp.sid})</a> <span class="muted">(${mp.site_type}, ${mp.distance_m} m)</span>`
+        ).join(" · ");
+        mpLinksHtml = `<div style="margin-top:4px;font-size:11.5px;"><strong>Megalithic.co.uk:</strong> ${mpItems}</div>`;
+      }
+      const hs = enrData.hydroSuperficial;
+      const hydroPillsHtml = hs
+        ? `
+          <div class="kv-pills" style="margin-bottom:4px;">
+            <span class="kv-pill" title="OS Open Rivers watercourse distance">Water <strong>${hs.river_name}</strong> (${hs.dist_water_m}m${hs.bearing ? ` ${hs.bearing}` : ""})</span>
+            <span class="kv-pill" title="BGS 1:625k Superficial Quaternary deposit: ${hs.superficial_lex}">${hs.burial_hazard ? "⚠ " : ""}<strong>${hs.regime_label}</strong></span>
+          </div>
+        `
+        : "";
+      const wwiiClose = enrData.wwiiConfounders && enrData.wwiiConfounders.closeAlert;
+      const wwiiAlertHtml = wwiiClose
+        ? `<div style="margin-bottom:4px;"><span class="badge badge-conf" title="Historic England NMP 20th-Century / WWII defence mapping">⚠ WWII / 20C Confounder: ${wwiiClose.wtype} (${wwiiClose.dist_m} m ${wwiiClose.bearing})</span></div>`
+        : "";
+      const onSiteAim = enrData.aimUnscheduled && enrData.aimUnscheduled.onSiteMatch;
+      const aimOnSiteHtml = (onSiteAim && p.context_category !== "rediscovered_nhle_scheduled")
+        ? `<div style="margin-bottom:4px;font-size:11.5px;"><span class="badge badge-osm">Unscheduled HE AIM / NRHE</span> <strong>${onSiteAim.mtype}</strong> (${onSiteAim.evidence.toLowerCase()}${onSiteAim.ref ? ` · ${onSiteAim.ref}` : ""}, ${onSiteAim.dist_m} m ${onSiteAim.bearing})</div>`
+        : "";
+      const c14Html = (enrData.c14Dates && enrData.c14Dates.length > 0)
+        ? `<div style="margin-top:5px;padding-top:4px;border-top:1px dashed var(--border);font-size:11px;">
+             <strong>Radiocarbon (¹⁴C IntCal20 ≤ 3.5 km):</strong>
+             ${enrData.c14Dates.slice(0, 2).map((d) =>
+               `<span class="kv-pill" style="margin-left:3px;" title="${d.site_name} · ${d.bp}±${d.err} BP (${d.material || 'sample'})">${d.lab_id}: <strong>${d.cal_label}</strong> (${d.dist_m < 1000 ? `${d.dist_m}m` : `${(d.dist_m / 1000).toFixed(1)}km`})</span>`
+             ).join(" ")}
+           </div>`
+        : "";
+      const pas = enrData.pasMaterial;
+      const pasHtml = pas
+        ? `<div style="margin-top:4px;font-size:11px;" class="muted">
+             <strong>PAS / BM Finds:</strong> ${pas.ba_finds_3km > 0 ? `<strong>${pas.ba_finds_3km}</strong> Bronze Age (${pas.top_ba_object}${pas.ba_hoards_3km > 0 ? `, ${pas.ba_hoards_3km} hoard` : ""}) ≤1.5 km · ` : ""}${pas.district_name ? `${pas.district_name}: ${pas.district_ia_coins} IA / ${pas.district_roman_coins} Roman coins (Detectorist intensity: <strong>${pas.detectorist_bias}</strong>, ${pas.pas_per_km2}/km²)` : ""}
+           </div>`
+        : "";
+      const shortHints = (p.environmental_confounder_hints || []).slice(0, 2).map((h) => {
+        const head = h.includes(":") ? h.split(":")[0] : h.slice(0, 90);
+        return `<span class="kv-pill" title="${h.replace(/"/g, '&quot;')}">⚠ ${head}</span>`;
+      }).join("");
+      const truncBadges = taph.alerts.map((a) => `<span class="badge badge-conf">${a}</span>`).join(" ");
+
+      html += `
+        <div class="context-sheet-grid" id="inspectorContextSheet">
+          <div class="context-sheet-box">
+            <div class="context-sheet-title">
+              <span>1. Unit Morphometrics (1 m LiDAR)</span>
+              <span>BNG E ${Math.round(p.easting)}, N ${Math.round(p.northing)}</span>
+            </div>
+            <div class="kv-pills">
+              <span class="kv-pill">Span <strong>⌀ ${eqDiamM} m</strong></span>
+              <span class="kv-pill">Area <strong>${p.area_m2} m²</strong></span>
+              <span class="kv-pill">Elongation <strong>${p.elongation}×</strong></span>
+              <span class="kv-pill">16 m Relief <strong>${p.est_local_relief_m > 0 ? "+" : ""}${p.est_local_relief_m} m</strong></span>
+              ${p.est_surface_prominence_m != null ? `<span class="kv-pill">Canopy nDSM <strong>${Number(p.est_surface_prominence_m).toFixed(2)} m</strong></span>` : ""}
+              <span class="kv-pill">Tile p <strong>${Number(p.calibrated_tile_prob || p.confidence || 0).toFixed(3)}</strong></span>
+              ${ringPill}
+              ${cropPill}
+            </div>
+          </div>
+
+          <div class="context-sheet-box">
+            <div class="context-sheet-title">
+              <span>2. Taphonomy &amp; Confounder Matrix</span>
+              <span class="badge ${taph.badgeClass}">${taph.label}</span>
+            </div>
+            <div style="font-size:11.5px;line-height:1.35;margin-bottom:4px;">${taph.detail} ${truncBadges}</div>
+            ${wwiiAlertHtml}
+            ${aimOnSiteHtml}
+            ${hydroPillsHtml}
+            ${shortHints ? `<div class="kv-pills">${shortHints}</div>` : ""}
+            ${mpLinksHtml}
+          </div>
+
+          <div class="context-sheet-box">
+            <div class="context-sheet-title">
+              <span>3. Chronological Horizon Stack (≤ 2.5 km)</span>
+              <span>${stackData.totalWithinRadius} NHLE${enrData.aimUnscheduled.countWithin2500m > 0 ? ` + ${enrData.aimUnscheduled.countWithin2500m} NMP` : ""}${stackData.palimpsestCount > 0 ? ` · ${stackData.palimpsestCount} multi-phase` : ""}</span>
+            </div>
+            ${horizonRowsHtml}
+            ${alignmentBannerHtml}
+            ${c14Html}
+            ${pasHtml}
+          </div>
+
+          <div class="context-sheet-box">
+            <div class="context-sheet-title">
+              <span>4. Morphometric Scheduled Parallels (k-NN)</span>
+              <span>12-D Int8 z-dist</span>
+            </div>
+            ${parallelsHtml}
+          </div>
+
+          ${claimsBoxHtml}
+        </div>
       `;
 
       if (p.arch_context_note) {
         const srcBadge = p.arch_context_source === "qwen3.8_vlm_vision"
-          ? '<span class="badge badge-osm">AI Vision + NHLE Grounded</span>'
+          ? '<span class="badge badge-osm">AI Vision + NHLE</span>'
           : (p.arch_context_source === "qwen3.8_llm"
-            ? '<span class="badge badge-osm">AI + NHLE Grounded</span>'
-            : '<span class="badge badge-nhle">NHLE Spatial &amp; 1 m LiDAR Synthesis</span>');
-        let nearbyHtml = "";
-        if (p.nearby_nhle_monuments && p.nearby_nhle_monuments.length > 0) {
-          const items = p.nearby_nhle_monuments.slice(0, 3).map((m) =>
-            `<a href="https://historicengland.org.uk/listing/the-list/list-entry/${m.list_entry}" target="_blank" rel="noopener">${m.name} (#${m.list_entry})</a> <span class="muted">(${m.distance_m} m ${m.bearing})</span>`
-          ).join(" · ");
-          nearbyHtml = `<div style="margin-top:6px;font-size:0.92em;"><strong class="muted">Nearest Scheduled Monuments:</strong> ${items}</div>`;
-        }
-        let mpHtml = "";
-        if (p.megalithic_portal_matches && p.megalithic_portal_matches.length > 0) {
-          const mpItems = p.megalithic_portal_matches.slice(0, 3).map((mp) =>
-            `<a href="${mp.url}" target="_blank" rel="noopener">${mp.name} (#${mp.sid})</a> <span class="muted">(${mp.site_type}, ${mp.distance_m} m${mp.accuracy ? `, acc ${mp.accuracy}/5` : ""})</span>`
-          ).join(" · ");
-          mpHtml = `<div style="margin-top:5px;font-size:0.92em;"><strong style="color:var(--cyan);">Megalithic.co.uk Correlation:</strong> ${mpItems}</div>`;
-        }
-        const hintItems = (p.environmental_confounder_hints || []).slice(0, 2).map((h) => `<div style="margin-top:3px;">• ${h}</div>`).join("");
+            ? '<span class="badge badge-osm">AI + NHLE</span>'
+            : '<span class="badge badge-nhle">Deterministic Synthesis</span>');
         html += `
-          <div class="inspector-arch-note" style="margin-top:7px;padding:8px 10px;background:var(--accent-soft);border:1px solid var(--accent-border);border-radius:5px;font-size:inherit;line-height:1.45;">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap;">
-              <strong style="color:var(--heading);">Academic Landscape &amp; 1 m LiDAR Assessment</strong>
-              ${srcBadge}
-            </div>
-            <div>${p.arch_context_note}</div>
-            ${nearbyHtml}
-            ${mpHtml}
-            <details style="margin-top:6px;padding-top:5px;border-top:1px dashed var(--border-strong);font-size:0.90em;">
-              <summary style="cursor:pointer;color:var(--gold);font-weight:600;">Geomorphic False-Positive Checks &amp; Raw Telemetry</summary>
-              <div style="margin-top:5px;color:var(--muted);">
-                ${hintItems}
-                <div style="margin-top:5px;padding-top:5px;border-top:1px solid var(--border);">
-                  <strong>BNG:</strong> E ${Math.round(p.easting)}, N ${Math.round(p.northing)} (${p.lat.toFixed(5)}, ${p.lon.toFixed(5)}) ·
-                  <strong>Elongation:</strong> ${p.elongation}× ·
-                  <strong>Calibrated Tile p:</strong> ${(p.calibrated_tile_prob || 0).toFixed(3)}
-                </div>
-              </div>
-            </details>
-          </div>
+          <details class="inline-drawer vlm-raw-audit-drawer">
+            <summary>
+              <span>
+                <strong class="muted" style="font-size:12px;">Raw VLM Visual Audit Narrative</strong>
+                · ${srcBadge}
+              </span>
+            </summary>
+            <div style="font-size:12px;line-height:1.42;color:var(--muted);">${p.arch_context_note}</div>
+          </details>
         `;
       }
 
@@ -3136,6 +5454,24 @@
       `;
 
       card.innerHTML = html;
+      card.querySelectorAll("[data-pan-lat]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const tLat = Number(btn.dataset.panLat);
+          const tLon = Number(btn.dataset.panLon);
+          if (Number.isFinite(tLat) && Number.isFinite(tLon)) {
+            if (liveGpsFollow) {
+              liveGpsFollow = false;
+              updateGpsUiReadouts();
+            }
+            map.stop();
+            map.setView([tLat, tLon], Math.max(map.getZoom() || 6, 16));
+            const mapCard = document.getElementById("mapSectionCard");
+            if (mapCard && window.innerWidth <= 900) {
+              mapCard.scrollIntoView({ behavior: "instant", block: "start" });
+            }
+          }
+        });
+      });
       renderAerialAndCropmarkCanvases(p);
       const copyBtn = document.getElementById("btnCopyCoords");
       if (copyBtn && navigator.clipboard) {
@@ -3214,7 +5550,15 @@
       if (btnInspPr) {
         btnInspPr.addEventListener("click", () => copyAndOpenGithubPr(btnInspPr));
       }
+      if (liveGpsActive && liveGpsFix) {
+        renderGpsMapLayer();
+        updateGpsUiReadouts();
+      }
       if (zoomMap && p.lat != null && p.lon != null) {
+        if (liveGpsFollow) {
+          liveGpsFollow = false;
+          updateGpsUiReadouts();
+        }
         map.stop();
         map.panTo([p.lat, p.lon]);
       }
@@ -3312,6 +5656,7 @@
     }
 
     function getSourceFeaturesForTab(tab) {
+      if (tab === "nearby") return getNearbyCombinedFeatures(nearbyIncludeKnown);
       if (tab === "roman") return romanFeatures;
       if (tab === "enclosure") return enclosureFeatures;
       if (tab === "unidentified") return geojsonFeatures;
@@ -3323,6 +5668,24 @@
         return deduplicateCombinedFeatures(all.filter((f) => f && f.properties && matchesTab(f.properties, "confounders")), "confounders");
       }
       return all;
+    }
+
+    function passesTabDomainAndRadius(p, tab) {
+      if (tab === "nearby") {
+        const origin = getEffectiveNearbyOrigin();
+        if (!origin) return false;
+        if (p.lat == null || p.lon == null) return false;
+        if (nearbyRadiusKm > 0 && haversineKm(origin.lat, origin.lon, Number(p.lat), Number(p.lon)) > nearbyRadiusKm) {
+          return false;
+        }
+        return nearbyIncludeKnown
+          ? (matchesTab(p, "unidentified") || matchesTab(p, "known"))
+          : matchesTab(p, "unidentified");
+      }
+      if (tab === "roman" || tab === "enclosure") {
+        return matchesTab(p, "unidentified");
+      }
+      return matchesTab(p, tab);
     }
 
     function updateCountyDropdown() {
@@ -3346,10 +5709,7 @@
         if (onlyDiag && !p.diagnostic_png) return;
         if (!matchesSurveyFilter(p, curSf)) return;
         if (!matchesSearchQuery(p, curSearch)) return;
-        const tabOk = (currentTab === "roman" || currentTab === "enclosure")
-          ? matchesTab(p, "unidentified")
-          : matchesTab(p, currentTab);
-        if (!tabOk) return;
+        if (!passesTabDomainAndRadius(p, currentTab)) return;
         const c = p.county || "England";
         countsByCounty[c] = (countsByCounty[c] || 0) + 1;
         totalInTab += 1;
@@ -3383,10 +5743,7 @@
         if (curCounty && (p.county || "England") !== curCounty) return false;
         if (!matchesSurveyFilter(p, curSf)) return false;
         if (!matchesSearchQuery(p, curSearch)) return false;
-        if (tab === "roman" || tab === "enclosure") {
-          return matchesTab(p, "unidentified");
-        }
-        return matchesTab(p, tab);
+        return passesTabDomainAndRadius(p, tab);
       }).length;
     }
 
@@ -3403,6 +5760,7 @@
       const cUnid = computeFilteredCountForTab("unidentified", op, onlyDiag, curCounty, curSf, curSearch);
       const cRoman = computeFilteredCountForTab("roman", op, onlyDiag, curCounty, curSf, curSearch);
       const cEnc = computeFilteredCountForTab("enclosure", op, onlyDiag, curCounty, curSf, curSearch);
+      const cNearby = computeFilteredCountForTab("nearby", op, onlyDiag, curCounty, curSf, curSearch);
       const cKnown = computeFilteredCountForTab("known", op, onlyDiag, curCounty, curSf, curSearch);
       const cConf = computeFilteredCountForTab("confounders", op, onlyDiag, curCounty, curSf, curSearch);
 
@@ -3413,6 +5771,8 @@
       if (romanEl) romanEl.textContent = cRoman;
       const encEl = document.getElementById("countEnclosure");
       if (encEl) encEl.textContent = cEnc;
+      const nearCntEl = document.getElementById("countNearby");
+      if (nearCntEl) nearCntEl.textContent = cNearby;
 
       const hintEl = document.getElementById("searchCrossTabHint");
       if (!hintEl) return;
@@ -3525,9 +5885,15 @@
           ? rowTopMp.url
           : `https://www.megalithic.co.uk/search.php?query=${encodeURIComponent((p.os_grid_ref || "").replace(/\s+/g, ""))}&country=1`;
         const isOs1888 = hasHistoricOsAntiquity(p);
-        const distBadgeHtml = (nearMeOrigin && p.lat != null && p.lon != null)
-          ? ` · <span style="color:var(--accent);font-weight:600;">${haversineKm(nearMeOrigin.lat, nearMeOrigin.lon, Number(p.lat), Number(p.lon)).toFixed(1)} km</span>`
-          : "";
+        const activeOrigin = currentTab === "nearby"
+          ? getEffectiveNearbyOrigin()
+          : (nearMeOrigin || (liveGpsActive && liveGpsFix ? { lat: liveGpsFix.lat, lon: liveGpsFix.lon } : null));
+        let distBadgeHtml = "";
+        if (activeOrigin && p.lat != null && p.lon != null) {
+          const dKm = haversineKm(activeOrigin.lat, activeOrigin.lon, Number(p.lat), Number(p.lon));
+          const brg = compassBearingDeg(activeOrigin.lat, activeOrigin.lon, Number(p.lat), Number(p.lon));
+          distBadgeHtml = ` · <span style="color:var(--accent);font-weight:600;">${formatDistanceHuman(dKm)} ${compassCardinal(brg)} (${String(Math.round(brg) % 360).padStart(3, "0")}°)</span>`;
+        }
         const tr = document.createElement("tr");
         tr.className = "cand-row" + (key === selectedFeatureKey ? " selected-row" : "");
         tr.dataset.key = key;
@@ -3630,6 +5996,7 @@
       updateCountyDropdown();
       updateTabCounts();
       document.getElementById("tabExplainer").innerHTML = TAB_EXPLAINERS[currentTab] || "";
+      renderNearbyTabControlsBar();
 
       const isStats = currentTab === "stats";
       document.getElementById("listControls").classList.toggle("hidden", isStats);
@@ -3646,7 +6013,9 @@
       const curSf = sfSel ? sfSel.value : "";
       const searchEl = document.getElementById("searchSiteInput");
       const curSearch = searchEl ? searchEl.value : "";
-      const parsedOrigin = parseLatLonQuery(curSearch) || nearMeOrigin;
+      const parsedOrigin = currentTab === "nearby"
+        ? getEffectiveNearbyOrigin()
+        : (parseLatLonQuery(curSearch) || nearMeOrigin);
 
       countyBoundaryLayer.clearLayers();
       if (curCounty && countiesGeoJSON && countiesGeoJSON.features) {
@@ -3682,10 +6051,7 @@
         if (curCounty && (p.county || "England") !== curCounty) return false;
         if (!matchesSurveyFilter(p, curSf)) return false;
         if (!matchesSearchQuery(p, curSearch)) return false;
-        if (currentTab === "roman" || currentTab === "enclosure") {
-          return matchesTab(p, "unidentified");
-        }
-        return matchesTab(p, currentTab);
+        return passesTabDomainAndRadius(p, currentTab);
       });
 
       const dirMult = sortDir === "asc" ? 1 : -1;
@@ -3861,14 +6227,18 @@
       renderCandidateTableRows();
 
       if (autoSelectFirst && filtered.length > 0) {
-        const withPng = filtered.find((f) => f.properties.diagnostic_png) || filtered[0];
-        selectCandidate(withPng.properties, false, false, false);
+        const chosenFeat = parsedOrigin
+          ? filtered[0]
+          : (filtered.find((f) => f.properties.diagnostic_png) || filtered[0]);
+        selectCandidate(chosenFeat.properties, false, false, false);
+      } else if (liveGpsActive && liveGpsFix) {
+        updateGpsUiReadouts();
       }
     }
 
     async function init() {
       const bust = Date.now();
-      const [sumResp, gjResp, rSumResp, rGjResp, eSumResp, eGjResp, cntResp, commAnnResp] = await Promise.all([
+      const [sumResp, gjResp, rSumResp, rGjResp, eSumResp, eGjResp, cntResp, commAnnResp, ctxIdxResp, litClaimsResp, enrIdxResp] = await Promise.all([
         fetch(`${DATA_BASE}docs/survey_summary.json?v=${bust}`, { cache: "no-store" }),
         fetch(`${DATA_BASE}docs/candidates.geojson?v=${bust}`, { cache: "no-store" }),
         fetch(`${DATA_BASE}docs/roman_summary.json?v=${bust}`, { cache: "no-store" }).catch(() => null),
@@ -3876,7 +6246,10 @@
         fetch(`${DATA_BASE}docs/enclosure_summary.json?v=${bust}`, { cache: "no-store" }).catch(() => null),
         fetch(`${DATA_BASE}docs/enclosure_candidates.geojson?v=${bust}`, { cache: "no-store" }).catch(() => null),
         fetch(`${DATA_BASE}docs/uk_counties.geojson?v=${bust}`, { cache: "no-store" }).catch(() => null),
-        fetch(`${DATA_BASE}docs/community_annotations.json?v=${bust}`, { cache: "no-store" }).catch(() => null)
+        fetch(`${DATA_BASE}docs/community_annotations.json?v=${bust}`, { cache: "no-store" }).catch(() => null),
+        fetch(`${DATA_BASE}docs/arch_context_index.json?v=${bust}`, { cache: "no-store" }).catch(() => null),
+        fetch(`${DATA_BASE}docs/literature_claims.json?v=${bust}`, { cache: "no-store" }).catch(() => null),
+        fetch(`${DATA_BASE}docs/landscape_enrichment_index.json?v=${bust}`, { cache: "no-store" }).catch(() => null)
       ]);
       summaryData = await sumResp.json();
       const gj = await gjResp.json();
@@ -3904,6 +6277,17 @@
           communityAnnotationsList = parseIncomingAnnotationsPayload(commPayload);
         } catch (_e) {}
       }
+      try {
+        const ctxPayload = (ctxIdxResp && ctxIdxResp.ok) ? await ctxIdxResp.json() : null;
+        const claimsPayload = (litClaimsResp && litClaimsResp.ok) ? await litClaimsResp.json() : null;
+        if (ctxPayload || claimsPayload) {
+          initArchContextIndex(ctxPayload, claimsPayload);
+        }
+        const enrPayload = (enrIdxResp && enrIdxResp.ok) ? await enrIdxResp.json() : null;
+        if (enrPayload) {
+          initLandscapeEnrichmentIndex(enrPayload);
+        }
+      } catch (_e) {}
       loadLocalSurveyAnnotations();
       applySurveyAnnotationsToAllFeatures();
       geojsonFeatures.concat(romanFeatures).concat(enclosureFeatures).forEach((f) => {
@@ -4093,11 +6477,23 @@
         });
       }
       document.getElementById("btnResetNationalView").addEventListener("click", () => {
+        if (liveGpsFollow) {
+          liveGpsFollow = false;
+          updateGpsUiReadouts();
+        }
         map.setView([52.85, -1.85], 6);
       });
+      const btnMapGpsEl = document.getElementById("btnMapGps");
+      if (btnMapGpsEl) {
+        btnMapGpsEl.addEventListener("click", handleGpsControlToggle);
+      }
       const btnZoomPatch = document.getElementById("btnZoomCandidatePatch");
       if (btnZoomPatch) {
         btnZoomPatch.addEventListener("click", () => {
+          if (liveGpsFollow) {
+            liveGpsFollow = false;
+            updateGpsUiReadouts();
+          }
           zoomToSite1kmSquare(selectedCandidateObj);
         });
       }
@@ -4124,6 +6520,10 @@
 
       document.querySelectorAll(".tab-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
+          if (btn.dataset.tab === "nearby") {
+            activateNearbyTab(false);
+            return;
+          }
           document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
           btn.classList.add("active");
           btn.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
@@ -4131,6 +6531,18 @@
           tableRenderLimit = TABLE_PAGE_SIZE;
           renderActiveView(true);
         });
+      });
+
+      const btnMobNearby = document.getElementById("btnMobileJumpNearby");
+      if (btnMobNearby) {
+        btnMobNearby.addEventListener("click", () => activateNearbyTab(true));
+      }
+
+      map.on("moveend", () => {
+        if (currentTab === "nearby" && nearbyOriginMode === "map_center") {
+          tableRenderLimit = TABLE_PAGE_SIZE;
+          renderActiveView(false);
+        }
       });
 
       document.querySelectorAll("#candHeaderRow th.sortable").forEach((th) => {
@@ -4186,40 +6598,27 @@
         btnNearMeEl.addEventListener("click", () => {
           if (nearMeOrigin) {
             nearMeOrigin = null;
+            liveGpsSortNearMe = false;
+            lastNearMeSortPoint = null;
             btnNearMeEl.textContent = "Near Me";
+            btnNearMeEl.classList.remove("btn-gps-active");
             tableRenderLimit = TABLE_PAGE_SIZE;
             renderActiveView(true);
+            updateGpsUiReadouts();
             return;
           }
           const qTyped = searchInpEl ? parseLatLonQuery(searchInpEl.value) : null;
           if (qTyped) {
             nearMeOrigin = qTyped;
             btnNearMeEl.textContent = "Near Me ✓";
+            btnNearMeEl.classList.add("btn-gps-active");
             map.setView([qTyped.lat, qTyped.lon], 11);
             tableRenderLimit = TABLE_PAGE_SIZE;
             renderActiveView(true);
             return;
           }
-          if (!navigator.geolocation) {
-            btnNearMeEl.textContent = "Type lat,lon";
-            setTimeout(() => { btnNearMeEl.textContent = "Near Me"; }, 2000);
-            return;
-          }
           btnNearMeEl.textContent = "Locating...";
-          navigator.geolocation.getCurrentPosition(
-            (pos) => {
-              nearMeOrigin = { lat: pos.coords.latitude, lon: pos.coords.longitude };
-              btnNearMeEl.textContent = "Near Me ✓";
-              map.setView([nearMeOrigin.lat, nearMeOrigin.lon], 11);
-              tableRenderLimit = TABLE_PAGE_SIZE;
-              renderActiveView(true);
-            },
-            () => {
-              btnNearMeEl.textContent = "Type lat,lon";
-              setTimeout(() => { btnNearMeEl.textContent = "Near Me"; }, 2200);
-            },
-            { enableHighAccuracy: false, timeout: 7000 }
-          );
+          startLiveGps({ centerMap: true, zoomLevel: 12, sortNearMe: true });
         });
       }
       const btnExpGpx = document.getElementById("btnExportVisibleGpx");

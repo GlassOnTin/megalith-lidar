@@ -31,7 +31,7 @@
 
 ---
 
-Inspired by landscape archaeologist Adam Morgan Ibbotson's video on LiDAR survey in the Thornborough Henges landscape ([https://youtu.be/D_R0bgNgY2o](https://youtu.be/D_R0bgNgY2o)). This repository provides statistical terrain screening, calibrated probability maps, and open GeoJSON / 7-panel diagnostic outputs (4-panel 1 m LiDAR, aerial orthophoto, 16 m scale-space cropmark, and 1888–1913 Historic Ordnance Survey 6-Inch map with [Megalithic Portal](https://www.megalithic.co.uk/) cross-referencing) so archaeologists and Historic Environment Record (HER) researchers can inspect and verify candidate earthworks.
+Inspired by landscape archaeologist Adam Morgan Ibbotson's videos on LiDAR survey in the Thornborough Henges ([https://youtu.be/D_R0bgNgY2o](https://youtu.be/D_R0bgNgY2o)) and Stonehenge ([https://youtu.be/3Fhr8DZyl90](https://youtu.be/3Fhr8DZyl90)) landscapes. This repository provides statistical terrain screening, calibrated probability maps, a structured multi-archive Archaeological Context Sheet (web and offline Android APK), and open GeoJSON / diagnostic outputs so archaeologists and Historic Environment Record (HER) researchers can inspect and verify candidate earthworks.
 
 ## Multi-Domain Detectors
 
@@ -114,19 +114,38 @@ Evaluated on `83` positives and `182` negatives (`docs/enclosure_evaluation_metr
 Evaluated on `109` positives and `179` negatives (`docs/enclosure_summary.json`, `docs/roman_summary.json`):
 - **Overall Test ROC-AUC**: `0.7967` (`95% CI: [0.7406, 0.8495]`), with `0.8647` vs `trackside_and_field_boundary`, `0.8330` vs `matched_environment`, and `0.7898` vs `anthropogenic_non_roman`.
 
-## National Survey Progress (`7,669` Squares / `30,660.0 km²` / `23.5%` of England)
+## National Survey Progress (`35,036` Squares / `140,128.0 km²`, `0` Pending)
 
-`7,669` valid `2 km × 2 km` squares (`30,660.0 km²`, `23.5%` of England's `130,279 km²` land area) have been scanned so far across the three detectors and enriched with `16 m` scale-space aerial cropmark/soilmark metrics, 1888–1913 Historic Ordnance Survey 6-Inch map verification, and [Megalithic Portal](https://www.megalithic.co.uk/) cross-references (`docs/survey_summary.json`, `docs/roman_summary.json`, `docs/enclosure_summary.json`):
+Out of `40,500` queued `2 km × 2 km` test squares covering England (including coastal and border square margins against England's `130,279 km²` land area), `35,036` LiDAR-covered squares (`140,128.0 km²`) have been scanned (`5,464` coastal/border squares lack Environment Agency 1 m LiDAR coverage; `0` squares remain pending in queue). Detections are enriched with `16 m` scale-space aerial cropmark/soilmark metrics, 1888–1913 Historic Ordnance Survey 6-Inch map verification, and [Megalithic Portal](https://www.megalithic.co.uk/) cross-references (`docs/survey_summary.json`, `docs/roman_summary.json`, `docs/enclosure_summary.json`):
 
-1. **Prehistoric Survey (`docs/candidates.geojson`)**:
-   - `2,708` `uniform_national_null` squares (`10,832.0 km²`): `275` unidentified candidates at the strict `1%` FPR operating point (`0.025 / km²`) and `1,269` at the `5%` FPR operating point (`0.117 / km²`).
-   - `4,957` `heldout_test_landscape` squares (`19,828.0 km²`): **`1,598` rediscovered NHLE Scheduled Monuments**, **`86` rediscovered unscheduled OSM archaeological monuments**, **`808` unidentified candidates at the strict `1%` FPR operating point** (`0.041 / km²`), and `3,305` at the `5%` FPR operating point (`0.167 / km²`).
-2. **Iron Age & Prehistoric Enclosure Survey (`docs/enclosure_candidates.geojson`)**:
-   - Across `7,719` squares (`30,876.0 km²`): **`3,118` rediscovered NHLE Scheduled Monuments**, **`129` rediscovered OSM archaeological sites**, and **`11` unidentified enclosure/settlement candidates** (`4` passing the strict `1%` FPR operating point after 1888 OS 6-Inch map and geomorphic screening, with `7` explicitly marked `'Camp'`, `'Tumulus'`, or hachured on the 1888 OS map).
-3. **Roman & Romano-British Survey (`docs/roman_candidates.geojson`)**:
-   - Across `7,719` squares (`30,876.0 km²`): **`4,884` rediscovered NHLE Scheduled Monuments**, **`488` rediscovered OSM archaeological sites**, and **`36` unidentified candidates** (`11` passing the strict `1%` FPR operating point after geometric subtype and 1888 OS / intrinsic LiDAR screening).
+1. **Prehistoric Survey (`docs/candidates.geojson`, `35,036` squares / `140,128.0 km²`)**:
+   - `7,408` `uniform_national_null` squares (`29,632.0 km²`): `25` rediscovered NHLE Scheduled Monuments, `83` rediscovered OSM archaeological sites, `648` unidentified candidates at the strict `1%` FPR operating point (`0.022 / km²`), and `3,106` at the `5%` FPR operating point (`0.105 / km²`).
+   - `27,624` `heldout_test_landscape` squares (`110,496.0 km²`): `6,337` rediscovered NHLE Scheduled Monuments (`6,362` combined across both streams), `742` rediscovered unscheduled OSM archaeological sites (`825` combined), `3,738` unidentified candidates at the strict `1%` FPR operating point (`0.034 / km²`; `4,386` combined), and `16,388` at the `5%` FPR operating point (`0.148 / km²`; `19,494` combined).
+2. **Iron Age & Prehistoric Enclosure Survey (`docs/enclosure_candidates.geojson`, `34,819` squares / `139,276.0 km²`)**:
+   - `13,917` rediscovered NHLE Scheduled Monuments, `1,487` rediscovered OSM archaeological sites, and `56` unidentified enclosure/settlement candidates (`16` passing the strict `1%` FPR operating point after 1888 OS 6-Inch map and geomorphic screening).
+3. **Roman & Romano-British Survey (`docs/roman_candidates.geojson`, `34,893` squares / `139,572.0 km²`)**:
+   - `11,634` rediscovered NHLE Scheduled Monuments, `1,209` rediscovered OSM archaeological sites, and `327` unidentified candidates (`208` passing the strict `1%` FPR operating point after geometric subtype and 1888 OS / intrinsic LiDAR screening).
 
-## OsmAnd & Field Navigation (`docs/megalith-lidar.osf` & `docs/megalith_lidar_osmand.gpx`)
+## Archaeological Context Sheet & Multi-Archive Vector Index
+
+Rather than presenting candidate sites primarily through free-text narrative prose, the Step 3 inspector (`index.html`, `docs/arch_context_index.json`, `docs/landscape_enrichment_index.json`, `docs/literature_claims.json`) renders an attribute-keyed Context Sheet that runs identically on static GitHub Pages and offline inside the Android APK (`raw` VLM visual audit prose is retained in a collapsed drawer below):
+
+1. **Unit Morphometrics (`1 m` LiDAR + `16 m` Cropmarks)**: Equivalent span (`⌀`), component area (`m²`), planform elongation, `16 m` bare-earth relief, canopy `nDSM`, concentric `4 m` annular profile (`inner`, `rim`, `ditch`, `ring_barrow_score`), and `ΔExG` / `ΔL` cropmark contrast.
+2. **Taphonomy, Hydrology & Confounder Matrix**:
+   - Classifies survivorship regime (`sub_canopy_protected`, `upstanding_earthwork`, `plough_levelled_cropmark`, `degraded_micro_relief`) and modern road/quarry/TIN truncation flags.
+   - Cross-checks `14,607` deduplicated WWII and 20th-century military defence structures from Historic England Aerial Investigation and Mapping (`HE_AIM_data`, OGL v3.0) within `190 m` to flag searchlight rings, anti-aircraft gun pits, pillboxes, and bombing decoys.
+   - Cross-checks `52,056` deduplicated unscheduled Prehistoric and Roman monuments from `HE_AIM_data` (linked to `NRHE` and County `HER` identifiers) to separate previously mapped unscheduled cropmarks from unrecorded LiDAR anomalies.
+   - Reports nearest watercourse distance and name from `OS Open Rivers` (`685,111` sampled vertices) and Quaternary drift regime from `BGS 1:625k Superficial Deposits` (`7,247` English polygons, flagging Holocene alluvium/peat burial masking vs Pleistocene gravel terraces).
+3. **Chronological Horizon Stack (`≤ 2.5 km`), Radiocarbon & PAS Material Culture**:
+   - Indexes `20,003` NHLE Scheduled Monuments with packed 6-bit multi-horizon palimpsest bitmasks so multi-period complexes register across each constituent period without directional-locator bleed.
+   - Detects collinear monument alignments via `±9°` axial cones and 2D covariance eigenvalue PCA, requiring spacing regularity (`max_gap / span ≤ 0.55`) and `p ≤ 0.05` against `199` deterministic Monte Carlo isotropic-bearing trials at matched local radial density, with road-corridor survivorship warnings.
+   - Integrates `9,498` British radiocarbon (`¹⁴C`) site-phase dates (`p3k14c 2025.07`, calibrated against Reimer et al. 2020 `IntCal20` `95.4%` intervals) within `3.5 km`, plus `6,107` `1 km` Bronze Age metalwork/hoard grid cells (`PAS` + British Museum Bronze Age Index) and `296` English local-authority district Iron Age/Roman coin counts paired with a detectorist reporting-intensity baseline (`records / km²`).
+4. **Morphometric Scheduled Parallels (`12-D Int8` Standardized Distance k-NN)**:
+   - Compares candidates against `4,931` LiDAR-measured NHLE Scheduled Monuments using observed-feature weighted standardized Euclidean distance (`MISSING_INT8 = -128` for unmeasured dimensions, excluding detector `tile_prob` and canopy `nDSM` to preserve physical scale and bank-vs-ditch polarity without cosine saturation).
+5. **Grounded Survey Claims & Investigation Reports (`≤ 4.5 km`)**:
+   - Links `13,385` georeferenced Historic England Research Spatial Reports (geophysical surveys, excavations, analytical earthwork surveys, and scientific dating reports) alongside coordinate-grounded survey transcript claims carrying epistemic status, modality tags, verbatim quote spans, and timestamp URLs.
+
+## Android App, Live GPS & OsmAnd Navigation (`android/`, `docs/megalith-lidar.osf`)
 
 <p align="center">
   <a href="https://glassontin.github.io/megalith-lidar/docs/megalith-lidar.osf">
@@ -136,17 +155,19 @@ Evaluated on `109` positives and `179` negatives (`docs/enclosure_summary.json`,
   <sub>Scan with your phone camera or tap to install <b>megalith-lidar.osf</b> in OsmAnd</sub>
 </p>
 
+- **Offline Android App (`android/`, `uk.megalith.lidar`, F-Droid metadata in `metadata/uk.megalith.lidar.yml`)**: Reproducible `16 MB` Android APK bundling the survey GeoJSON catalogs, Context Sheet vector/spatial indices, native `LocationManager` GNSS bridge (`WGS84` to 10-figure OS Grid Reference conversion, target sightline/bearing HUD), and a cross-domain `Nearby` field radar tab. Map raster tiles (EA LiDAR, NLS 1888 OS, Esri Aerial) still fetch online when connectivity is available.
 - **One-Tap OsmAnd Custom Plugin (`docs/megalith-lidar.osf`)**: Downloading and opening [`megalith-lidar.osf`](https://glassontin.github.io/megalith-lidar/docs/megalith-lidar.osf) (or via [GitHub Releases](https://github.com/GlassOnTin/megalith-lidar/releases/latest)) on Android or iOS installs the **UK 1 m LiDAR Monument Survey** plugin into [OsmAnd](https://osmand.net/), bundling:
-  - Modular, individually toggleable GPX track layers under **My Places → Tracks → `UK_Megalith_LiDAR`** (`1888_OS_Confirmed_Antiquities.gpx`, `Prehistoric_High_Confidence_1pct_FPR.gpx`, `Prehistoric_Extended_5pct_FPR.gpx`, `Iron_Age_and_Settlement.gpx`, `Roman_Candidates.gpx`, and `UK_Roman_and_Ancient_Roads.gpx`) with colour-coded icons, earthwork relief/walkability notes, Qwen3.8 VLM / 1888 OS assessments, and clickable `#site=...` deep-links — leaving personal **Favourites** untouched.
+  - Modular, individually toggleable GPX track layers under **My Places → Tracks → `UK_Megalith_LiDAR`** (`1888_OS_Confirmed_Antiquities.gpx`, `Prehistoric_High_Confidence_1pct_FPR.gpx`, `Prehistoric_Extended_5pct_FPR.gpx`, `Iron_Age_and_Settlement.gpx`, `Roman_Candidates.gpx`, and `UK_Roman_and_Ancient_Roads.gpx`) with colour-coded icons, earthwork relief/walkability notes, Qwen3.8 VLM / 1888 OS assessments, and clickable `#site=...` deep-links, leaving personal **Favourites** untouched.
   - Custom online tile sources for **UK 1 m LiDAR Hillshade (EA DTM)**, **UK 1 m LiDAR Surface (EA DSM)**, **UK 1888–1913 OS 6-Inch Map** (`uk-osgb1888`), and **Digital Atlas of the Roman Empire (DARE)** so fieldwalkers can drape live 1 m bare-earth LiDAR relief or 19th-century Ordnance Survey mapping beneath their GPS position.
-- **Standalone GPX & Filtered Export (`docs/megalith_lidar_osmand.gpx`)**: Compatible with OsmAnd, Garmin, Organic Maps, Memory-Map, and QGIS. The web viewer also includes an **Export Visible (.gpx)** button to export any filtered county or category subset on the fly.
-- **OpenStreetMap & MapRoulette Curation (`docs/maproulette_os1888_antiquities.geojson` & `docs/josm_os1888_antiquities.osm`)**: Exports the `1888 OS Confirmed Antiquities ★` sites (confirmed in both 1888–1913 OS 6-Inch mapping and 1 m LiDAR, but absent from OSM) with pre-populated `historic=archaeological_site` tags and iD/JOSM links so verified sites flow into OpenStreetMap and OsmAnd's default offline `.obf` England vector maps.
+- **Standalone GPX & Filtered Export (`docs/megalith_lidar_osmand.gpx`)**: Compatible with OsmAnd, Garmin, Organic Maps, Memory-Map, and QGIS. The web viewer also includes Live GPS tracking, a `Nearby` drawer, and an **Export (.gpx)** button to export any filtered county or category subset on the fly.
+- **OpenStreetMap & MapRoulette Curation (`docs/maproulette_os1888_antiquities.geojson` & `docs/josm_os1888_antiquities.osm`)**: Exports `184` `1888 OS Confirmed Antiquities ★` sites (confirmed in both 1888–1913 OS 6-Inch mapping and 1 m LiDAR, absent from OSM) with pre-populated `historic=archaeological_site` tags and iD/JOSM links.
 
 ## Limitations and Unverified Scope
 
 1. **Base-rate constraint in national screening**: Even at `LR+ = 54.8×–61.1×` (`fpr_0.01`, `Test FPR = 0.55%–0.63%`), if true unrecorded monuments occur in only `π = 10⁻³` of 256 m × 256 m windows nationally, Bayes' rule bounds the raw single-window positive predictive value to `5.2%–5.8%` before spatial context and visual inspection.
 2. **Unmapped rural confounders**: While OpenStreetMap cross-checking, geometric moment conditioning, and Qwen3.8 Vision audits filter out mapped quarries, sinkholes, reservoirs, U-bunds, golf bunkers, and landscaped garden buildings, unmapped post-medieval clearance cairns, tree-throw mounds, former dewponds, and unmapped karst shakeholes on limestone moorland cannot be separated from prehistoric earthworks by 1 m LiDAR and single-date aerial imagery alone. All `unidentified_candidate` entries are statistical anomalies requiring Historic Environment Record (HER), multi-date aerial, or field verification.
-3. **Geographic coverage**: The current training catalog and WCS endpoints cover England (`Environment Agency 1 m Composite DTM / LZ_DSM` and `Historic England NHLE Layer 6`). Extending to Wales (`DataMapWales` / `Cadw`), Scotland (`Scottish Remote Sensing Portal` / `HES`), and Northern Ireland requires integrating their respective LiDAR WCS feeds and scheduled monument polygon registries.
+3. **Archive coverage & spatial buffers**: Historic England `HE_AIM_data` covers completed NMP/AIM mapping project blocks (~60% of England's land area), so counties outside completed AIM blocks show `0 NMP` unscheduled features. Portable Antiquities Scheme `1 km` findspot counts currently cover Bronze Age metalwork (`pas.csv` + British Museum Bronze Age Index `bai.csv`), while Iron Age and Roman PAS coin counts are aggregated at local-authority district resolution (`296` districts) because the relaunched July 2026 `finds.org.uk` web portal is login-gated. Horizon stacks (`≤ 2.5 km`) use Euclidean BNG radii without topographic viewshed clipping.
+4. **Geographic coverage**: The current training catalog and WCS endpoints cover England (`Environment Agency 1 m Composite DTM / LZ_DSM` and `Historic England NHLE Layer 6`). Extending to Wales (`DataMapWales` / `Cadw`), Scotland (`Scottish Remote Sensing Portal` / `HES`), and Northern Ireland requires integrating their respective LiDAR WCS feeds and scheduled monument polygon registries.
 
 ## Repository Layout
 
@@ -159,16 +180,30 @@ Evaluated on `109` positives and `179` negatives (`docs/enclosure_summary.json`,
 - `megalith_lidar/stats.py`: Validation Platt scaling, operating-point selection, Bayes prior-adjusted PPV, and stratified bootstrap 95% CIs.
 - `megalith_lidar/osm_context.py`: OpenStreetMap API v0.6 bounding-box spatial index and intrinsic LiDAR confounder filters.
 - `megalith_lidar/arch_context.py`: NHLE spatial cluster synthesis, 1888–1913 Historic Ordnance Survey 6-Inch map cropper (`uk-osgb1888`), [Megalithic Portal](https://www.megalithic.co.uk/) spatial cross-referencing, and 3-panel Qwen3.8 Vision candidate context generator.
+- `megalith_lidar/context_db.py`: 6-horizon / 20-subtype ontology with 6-bit palimpsest bitmasks, Monte Carlo null-calibrated collinearity PCA, taphonomic regime classifier, and missing-masked 12-D `Int8` standardized Euclidean k-NN index.
+- `megalith_lidar/enrichment_db.py`: Reimer et al. (2020) `IntCal20` Bayesian `¹⁴C` calibrator, Quaternary superficial taphonomy classifier, and OS Grid Reference parser.
+- `megalith_lidar/transcript_claims.py`: Non-narrative survey transcript claim extractor with region-scoped ASR disambiguation, epistemic status/modality tags, and timestamped citations.
 - `megalith_lidar/scanner.py`: Sliding-window regional scanner with 8-way D₄ test-time augmentation, two-stage LiDAR + aerial cropmark inference, spatial non-maximum suppression, and 4-panel PNG diagnostics.
+- `scripts/build_context_index.py`, `scripts/build_enrichment_index.py`, `scripts/ingest_transcript_claims.py`: Builders for `docs/arch_context_index.json`, `docs/landscape_enrichment_index.json`, and `docs/literature_claims.json`.
 - `scripts/train_and_upgrade_v3.py`: Expanded `v3` manifest builder, warm-started 8-channel training, and held-out test evaluation across Prehistoric, Roman, and Enclosure domains.
 - `scripts/vlm_audit_candidates.py`: Multi-panel Qwen3.8 Vision audit and archaeological landscape synthesis over candidate detections.
-- `index.html`: Self-contained Leaflet map and 7-panel candidate diagnostic inspector (4-panel 1 m LiDAR + live `EPSG:27700` Aerial Orthophoto, `16 m` Scale-Space Cropmark, 1888–1913 Historic Ordnance Survey 6-Inch Map `<canvas>` panels, and Megalithic Portal / NLS side-by-side card) deployed via GitHub Pages.
+- `android/` & `scripts/prepare_android_assets.py`: Offline Android WebView wrapper (`uk.megalith.lidar`) with native GNSS location bridge and deterministic asset bundler.
+- `index.html`: Self-contained Leaflet map, live GPS + `Nearby` radar, 7-panel diagnostic inspector, and multi-archive Archaeological Context Sheet deployed via GitHub Pages.
 
 ## Running Locally
 
 ```bash
-# Run the unit test suite (shift invariance, D4 equivariance, 8-channel cropmark zero-init & gradients, Platt calibration, OSM cross-check)
+# Run the unit and Node parity test suite
 PYTHONPATH=. .venv/bin/pytest -v tests/test_pipeline.py
+
+# Rebuild static Archaeological Context, Multi-Archive Enrichment, and Transcript Claims indices
+.venv/bin/python scripts/build_context_index.py
+.venv/bin/python scripts/build_enrichment_index.py
+.venv/bin/python scripts/ingest_transcript_claims.py --youtube https://youtu.be/3Fhr8DZyl90
+
+# Sync offline Android assets and build the APK
+.venv/bin/python scripts/prepare_android_assets.py
+(cd android && ./gradlew assembleRelease)
 
 # Train and evaluate the v3 multi-domain models on the 20 km block-split dataset
 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True .venv/bin/python scripts/train_and_upgrade_v3.py --data-dir /mnt/bulk/megalith-lidar --domains enclosure,roman,prehistoric --epochs 6 --batch-size 4 --grad-accum 4 --device cuda:0
@@ -180,4 +215,4 @@ PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True .venv/bin/python scripts/run_na
 ## License
 
 Released under the [GNU Affero General Public License v3.0](LICENSE) (`AGPL-3.0-or-later`).
-Contains Environment Agency Open LiDAR data and Historic England National Heritage List for England data licensed under the Open Government Licence v3.0, OpenStreetMap data licensed under the Open Database Licence (ODbL), and Esri/Maxar World Imagery basemap tiles used for visual and cropmark inspection.
+Contains Environment Agency Open LiDAR data, Historic England data (`NHLE`, `HE_AIM_data`, `Research_Spatial_Reports`), Ordnance Survey `OS Open Rivers` data, and British Geological Survey `BGS 1:625k Superficial Deposits` data licensed under the Open Government Licence v3.0; OpenStreetMap data licensed under the Open Database Licence (`ODbL`); archaeological radiocarbon data from `p3k14c 2025.07` (Bird et al., `MIT` / `CC0`) calibrated with `IntCal20` (Reimer et al. 2020); British Museum / MicroPasts National Bronze Age Index data (`0BSD`); Portable Antiquities Scheme metalwork and district aggregates (`CC-BY-4.0`); and Esri/Maxar World Imagery basemap tiles used for visual and cropmark inspection.
